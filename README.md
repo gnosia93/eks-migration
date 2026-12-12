@@ -1,5 +1,8 @@
 # Amazon EKS 버전 업그레이드 워크샵
 
+![](https://github.com/gnosia93/eks-migration/blob/main/images/eks-std-auto-capability.jpg)
+
+
 Amazon EKS 클러스터를 업그레이드하는 **5가지 방식**을 실제 AWS 계정에서 실행하고,
 **소요 시간, 서비스 영향(가용성), 실패 시 동작, 롤백 방법**을 측정·정리한 워크샵입니다.
 
