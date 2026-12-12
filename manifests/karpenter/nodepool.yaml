@@ -1,0 +1,47 @@
+# Karpenter NodePool + EC2NodeClass
+# AMI 를 명시적으로 고정(pin)해 두고, 업그레이드 시 값을 바꿔 Drift 로 노드를 교체합니다.
+apiVersion: karpenter.k8s.aws/v1
+kind: EC2NodeClass
+metadata:
+  name: default
+spec:
+  role: KarpenterNodeRole-upgws-inplace
+  amiSelectorTerms:
+    # 운영 환경 권장: 특정 버전으로 고정 (예: al2023@v20261201)
+    # @latest 를 쓰면 컨트롤 플레인 업그레이드 직후 자동으로 Drift 가 발생합니다.
+    - alias: al2023@${AMI_VERSION}
+  subnetSelectorTerms:
+    - tags: {karpenter.sh/discovery: upgws-inplace}
+  securityGroupSelectorTerms:
+    - tags: {karpenter.sh/discovery: upgws-inplace}
+---
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: default
+spec:
+  template:
+    metadata:
+      labels: {role: karpenter}
+    spec:
+      nodeClassRef: {group: karpenter.k8s.aws, kind: EC2NodeClass, name: default}
+      requirements:
+        - {key: karpenter.k8s.aws/instance-category, operator: In, values: [m, c]}
+        - {key: karpenter.k8s.aws/instance-size, operator: In, values: [large, xlarge]}
+        - {key: karpenter.sh/capacity-type, operator: In, values: [on-demand]}
+        - {key: kubernetes.io/arch, operator: In, values: [amd64]}
+      # drain 이 PDB 로 무한정 막히지 않도록 상한 설정
+      terminationGracePeriod: 1h
+  disruption:
+    consolidationPolicy: WhenEmptyOrUnderutilized
+    consolidateAfter: 5m
+    budgets:
+      # Drift 교체는 한 번에 1대씩
+      - nodes: "1"
+        reasons: [Drifted]
+      # 예: 평일 업무시간에는 자발적 중단 금지
+      # - nodes: "0"
+      #   schedule: "0 0 * * mon-fri"   # UTC
+      #   duration: 9h
+  limits:
+    cpu: "32"

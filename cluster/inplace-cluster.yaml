@@ -1,0 +1,39 @@
+# 인플레이스 업그레이드 실습용 클러스터 (Managed Node Group + Karpenter)
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: upgws-inplace
+  region: us-east-1
+  version: "1.35"
+  tags:
+    karpenter.sh/discovery: upgws-inplace
+    project: eks-upgrade-workshop
+iam:
+  withOIDC: true
+accessConfig:
+  authenticationMode: API_AND_CONFIG_MAP
+vpc:
+  cidr: 10.10.0.0/16
+  nat:
+    gateway: Single
+addons:
+  - name: vpc-cni
+    version: latest
+  - name: coredns
+    version: latest
+  - name: kube-proxy
+    version: latest
+  - name: eks-pod-identity-agent
+    version: latest
+managedNodeGroups:
+  - name: mng-1-35
+    amiFamily: AmazonLinux2023
+    instanceType: m6i.large
+    desiredCapacity: 3
+    minSize: 3
+    maxSize: 6
+    privateNetworking: true
+    labels:
+      role: app
+    updateConfig:
+      maxUnavailable: 1

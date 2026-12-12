@@ -1,0 +1,46 @@
+# EKS Auto Mode 사용자 정의 NodePool / NodeClass
+# 업그레이드 시 노드 교체 속도와 시간대를 disruption budget 으로 제어합니다.
+apiVersion: eks.amazonaws.com/v1
+kind: NodeClass
+metadata:
+  name: app
+spec:
+  role: ${NODE_ROLE_NAME}
+  subnetSelectorTerms:
+    - tags: {kubernetes.io/role/internal-elb: "1"}
+  securityGroupSelectorTerms:
+    - id: ${CLUSTER_SG}
+  ephemeralStorage:
+    size: 40Gi
+---
+apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: app
+spec:
+  template:
+    metadata:
+      labels: {role: app}
+    spec:
+      nodeClassRef: {group: eks.amazonaws.com, kind: NodeClass, name: app}
+      requirements:
+        - {key: eks.amazonaws.com/instance-category, operator: In, values: [m, c]}
+        - {key: eks.amazonaws.com/instance-size, operator: In, values: [large, xlarge]}
+        - {key: karpenter.sh/capacity-type, operator: In, values: [on-demand]}
+        - {key: kubernetes.io/arch, operator: In, values: [amd64]}
+      # Auto Mode 노드는 최대 수명(21일)을 넘을 수 없음. 그 안에서 교체 주기를 지정
+      expireAfter: 336h
+      # drain 이 PDB 로 막힐 때의 상한
+      terminationGracePeriod: 1h
+  disruption:
+    consolidationPolicy: WhenEmptyOrUnderutilized
+    consolidateAfter: 5m
+    budgets:
+      - nodes: "1"
+        reasons: [Drifted]
+      # 업무시간 보호 예시 (UTC 기준 cron)
+      # - nodes: "0"
+      #   schedule: "0 0 * * mon-fri"
+      #   duration: 9h
+  limits:
+    cpu: "32"

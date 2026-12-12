@@ -1,0 +1,42 @@
+# Karpenter 노드에만 배치되는 샘플 앱 (Drift 업그레이드 가용성 측정용)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-kp
+  namespace: demo
+spec:
+  replicas: 4
+  selector:
+    matchLabels: {app: web-kp}
+  template:
+    metadata:
+      labels: {app: web-kp}
+    spec:
+      nodeSelector: {role: karpenter}
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels: {app: web-kp}
+      containers:
+        - name: nginx
+          image: public.ecr.aws/nginx/nginx:stable
+          ports: [{containerPort: 80}]
+          readinessProbe: {httpGet: {path: /, port: 80}, periodSeconds: 2}
+          lifecycle: {preStop: {exec: {command: ["sh", "-c", "sleep 10"]}}}
+          resources: {requests: {cpu: 500m, memory: 256Mi}}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: web-kp-pdb, namespace: demo}
+spec:
+  minAvailable: 3
+  selector: {matchLabels: {app: web-kp}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: web-kp, namespace: demo}
+spec:
+  selector: {app: web-kp}
+  ports: [{port: 80, targetPort: 80}]

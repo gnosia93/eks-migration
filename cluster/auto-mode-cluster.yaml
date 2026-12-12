@@ -1,0 +1,17 @@
+# EKS Auto Mode 실습용 클러스터
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: upgws-auto
+  region: us-east-1
+  version: "1.35"
+  tags:
+    project: eks-upgrade-workshop
+vpc:
+  cidr: 10.20.0.0/16
+  nat:
+    gateway: Single
+autoModeConfig:
+  enabled: true
+  # 기본 제공 NodePool: general-purpose, system
+  nodePools: ["general-purpose", "system"]

@@ -1,0 +1,40 @@
+# 클러스터 Blue/Green 트래픽 전환 실습용 앱
+# 응답 본문에 클러스터 이름(CLUSTER_NAME)을 넣어, 어느 클러스터가 응답했는지 확인합니다.
+apiVersion: v1
+kind: Namespace
+metadata: {name: bg}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: hello, namespace: bg}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: hello}}
+  template:
+    metadata: {labels: {app: hello}}
+    spec:
+      containers:
+        - name: nginx
+          image: public.ecr.aws/nginx/nginx:stable
+          command: ["sh", "-c"]
+          args:
+            - echo "cluster=${CLUSTER_NAME} k8s=${K8S_VERSION}" > /usr/share/nginx/html/index.html && exec nginx -g 'daemon off;'
+          env:
+            - {name: CLUSTER_NAME, value: "${CLUSTER_NAME}"}
+            - {name: K8S_VERSION, value: "${K8S_VERSION}"}
+          ports: [{containerPort: 80}]
+          readinessProbe: {httpGet: {path: /, port: 80}, periodSeconds: 2}
+          resources: {requests: {cpu: 50m, memory: 32Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello
+  namespace: bg
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: nlb
+    service.beta.kubernetes.io/aws-load-balancer-scheme: internet-facing
+spec:
+  type: LoadBalancer
+  selector: {app: hello}
+  ports: [{port: 80, targetPort: 80}]

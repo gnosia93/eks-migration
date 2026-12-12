@@ -1,0 +1,34 @@
+# 클러스터 Blue/Green 실습용 Green 클러스터 (버전 건너뛰기: 1.35 -> 1.37)
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: upgws-green
+  region: us-east-1
+  version: "1.37"
+  tags:
+    project: eks-upgrade-workshop
+iam:
+  withOIDC: true
+vpc:
+  cidr: 10.30.0.0/16
+  nat:
+    gateway: Single
+addons:
+  - name: vpc-cni
+    version: latest
+  - name: coredns
+    version: latest
+  - name: kube-proxy
+    version: latest
+  - name: eks-pod-identity-agent
+    version: latest
+managedNodeGroups:
+  - name: mng-1-37
+    amiFamily: AmazonLinux2023
+    instanceType: m6i.large
+    desiredCapacity: 2
+    minSize: 2
+    maxSize: 4
+    privateNetworking: true
+    labels:
+      role: app

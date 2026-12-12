@@ -1,0 +1,10 @@
+.DS_Store
+*.kubeconfig
+kubeconfig*
+.terraform/
+*.tfstate*
+results/raw/*.tmp
+__pycache__/
+results/kc-*
+results/.signin-cache.json
+results/.chrome-profile/

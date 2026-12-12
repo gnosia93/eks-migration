@@ -1,0 +1,59 @@
+# 업그레이드 중 가용성 측정용 샘플 애플리케이션
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: demo
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: demo
+spec:
+  replicas: 4
+  selector:
+    matchLabels: {app: web}
+  template:
+    metadata:
+      labels: {app: web}
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: {app: web}
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: nginx
+          image: public.ecr.aws/nginx/nginx:stable
+          ports: [{containerPort: 80}]
+          readinessProbe:
+            httpGet: {path: /, port: 80}
+            periodSeconds: 2
+          lifecycle:
+            preStop:
+              exec:
+                # 엔드포인트 제거가 전파될 시간을 벌어 연결 끊김 방지
+                command: ["sh", "-c", "sleep 10"]
+          resources:
+            requests: {cpu: 100m, memory: 64Mi}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: web-pdb
+  namespace: demo
+spec:
+  minAvailable: 3
+  selector:
+    matchLabels: {app: web}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: demo
+spec:
+  selector: {app: web}
+  ports: [{port: 80, targetPort: 80}]
