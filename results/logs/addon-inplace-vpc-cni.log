@@ -1,0 +1,4 @@
+### [addon-inplace-vpc-cni] start 2026-12-12T16:45:26Z : scripts/upgrade-addon.sh upgws-inplace vpc-cni 1.36
+vpc-cni: v1.23.3-eksbuild.3 -> v1.23.3-eksbuild.3
+already at v1.23.3-eksbuild.3
+### [addon-inplace-vpc-cni] end 2026-12-12T16:45:28Z duration=00:00:02 rc=0

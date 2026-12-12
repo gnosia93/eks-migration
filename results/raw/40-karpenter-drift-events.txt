@@ -1,0 +1,15 @@
+2026-12-12T16:48:45Z   DisruptionLaunching              default-ksqr7   Launching NodeClaim: Drifted
+2026-12-12T16:49:22Z   DisruptionTerminating            default-c2lll   Disrupting NodeClaim: Drifted
+2026-12-12T16:49:33Z   Drained                          default-c2lll   Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:49:40Z   DisruptionLaunching              default-cdsv6   Launching NodeClaim: Drifted
+2026-12-12T16:50:12Z   DisruptionTerminating            default-j6srj   Disrupting NodeClaim: Drifted
+2026-12-12T16:50:14Z   DisruptionBlocked                default-lczfp   Pdb prevents pod evictions (PodDisruptionBudget=[demo/web-kp-pdb])
+2026-12-12T16:50:14Z   DisruptionBlocked                default-2dvfv   Pdb prevents pod evictions (PodDisruptionBudget=[demo/web-kp-pdb])
+2026-12-12T16:50:24Z   Drained                          default-j6srj   Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:50:24Z   DisruptionLaunching              default-9grl4   Launching NodeClaim: Drifted
+2026-12-12T16:50:57Z   DisruptionBlocked                default-ksqr7   Pdb prevents pod evictions (PodDisruptionBudget=[demo/web-kp-pdb])
+2026-12-12T16:50:57Z   DisruptionTerminating            default-2dvfv   Disrupting NodeClaim: Drifted
+2026-12-12T16:51:09Z   Drained                          default-2dvfv   Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:51:18Z   DisruptionLaunching              default-tzh6z   Launching NodeClaim: Drifted
+2026-12-12T16:52:10Z   DisruptionTerminating            default-lczfp   Disrupting NodeClaim: Drifted
+2026-12-12T16:52:22Z   Drained                          default-lczfp   Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained

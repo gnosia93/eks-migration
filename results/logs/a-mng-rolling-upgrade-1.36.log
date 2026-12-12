@@ -1,0 +1,13 @@
+### [a-mng-rolling-upgrade-1.36] start 2026-12-12T17:24:14Z : scripts/upgrade-mng.sh upgws-inplace mng-1-35
+update-id=5c8cc269-2d0c-343e-854d-840d5cb7b595
+17:24:18 InProgress |  3 v1.35.11 <none>;
+17:24:52 InProgress |  3 v1.35.11 <none>; 2 v1.36.7 <none>;
+17:25:44 InProgress |  3 v1.35.11 <none>; 3 v1.36.7 <none>;
+17:26:36 InProgress |  3 v1.35.11 true; 3 v1.36.7 <none>;
+17:31:15 InProgress |  2 v1.35.11 true; 3 v1.36.7 <none>;
+17:34:09 InProgress |  2 v1.35.11 true; 4 v1.36.7 <none>;
+17:35:18 InProgress |  1 v1.35.11 true; 4 v1.36.7 <none>;
+17:37:21 InProgress |  4 v1.36.7 <none>;
+17:39:05 InProgress |  3 v1.36.7 <none>; 1 v1.36.7 true;
+17:39:56 Successful |  3 v1.36.7 <none>; 1 v1.36.7 true;
+### [a-mng-rolling-upgrade-1.36] end 2026-12-12T17:39:56Z duration=00:15:42 rc=0

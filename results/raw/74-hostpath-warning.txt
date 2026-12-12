@@ -1,0 +1,9 @@
+
+
+Warnings:
+  Velero:     <none>
+  Cluster:    <none>
+  Namespaces:
+    legacy:   resource: /pods name: /legacy-7cf78d6cf5-rkxv2 message: /Volume data in pod legacy/legacy-7cf78d6cf5-rkxv2 is a hostPath volume which is not supported for pod volume backup, skipping
+
+Namespaces:

@@ -1,0 +1,21 @@
+{
+    "update": {
+        "id": "e80633ae-2b72-30d7-b67d-5d4f9bf006fd",
+        "status": "InProgress",
+        "type": "VersionRollback",
+        "params": [
+            {
+                "type": "Version",
+                "value": "1.35"
+            },
+            {
+                "type": "PlatformVersion",
+                "value": "eks.29"
+            }
+        ],
+        "createdAt": "2026-12-13T01:57:41.416000+09:00",
+        "errors": []
+    }
+}
+update-id=e80633ae-2b72-30d7-b67d-5d4f9bf006fd type=VersionRollback
+16:57:43 update=InProgress cluster=ACTIVE	1.36	eks.19

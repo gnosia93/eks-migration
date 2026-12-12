@@ -1,0 +1,38 @@
+[
+  {
+    "label": "Blue 100 / Green 0",
+    "start": 1797094446,
+    "end": 1797094566,
+    "blue": 120,
+    "green": 0,
+    "fail": 0,
+    "first_target_response_sec": 0
+  },
+  {
+    "label": "Blue 50 / Green 50",
+    "start": 1797094566,
+    "end": 1797094748,
+    "blue": 94,
+    "green": 88,
+    "fail": 0,
+    "first_target_response_sec": 0
+  },
+  {
+    "label": "Blue 0 / Green 100",
+    "start": 1797094748,
+    "end": 1797094931,
+    "blue": 5,
+    "green": 179,
+    "fail": 0,
+    "first_target_response_sec": 1
+  },
+  {
+    "label": "Blue 100 / Green 0",
+    "start": 1797094931,
+    "end": 1797095083,
+    "blue": 139,
+    "green": 9,
+    "fail": 0,
+    "first_target_response_sec": 9
+  }
+]

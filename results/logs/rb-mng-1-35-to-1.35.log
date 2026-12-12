@@ -1,0 +1,11 @@
+### [rb-mng-1-35-to-1.35] start 2026-12-12T17:40:39Z : scripts/upgrade-mng.sh upgws-inplace mng-1-35 --kubernetes-version 1.35
+update-id=53b1c943-c513-3652-a825-080a2ca8aa4d
+17:40:43 InProgress |  3 v1.36.7 <none>;
+17:41:17 InProgress |  2 v1.35.11 <none>; 3 v1.36.7 <none>;
+17:42:26 InProgress |  3 v1.35.11 <none>; 3 v1.36.7 <none>;
+17:43:01 InProgress |  3 v1.35.11 <none>; 3 v1.36.7 true;
+17:46:29 InProgress |  3 v1.35.11 <none>; 2 v1.36.7 true;
+17:50:32 InProgress |  3 v1.35.11 <none>; 1 v1.36.7 true;
+17:53:42 InProgress |  3 v1.35.11 <none>;
+17:54:00 Successful |  3 v1.35.11 <none>;
+### [rb-mng-1-35-to-1.35] end 2026-12-12T17:54:00Z duration=00:13:21 rc=0

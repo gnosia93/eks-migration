@@ -1,0 +1,8 @@
+### [addon-rollback-kube-proxy] start 2026-12-12T17:41:04Z : scripts/upgrade-addon.sh upgws-inplace kube-proxy 1.35 v1.35.3-eksbuild.78
+kube-proxy: v1.36.0-eksbuild.74 -> v1.35.3-eksbuild.78
+75caf9dc-47e4-3b33-9aa3-44939193426c	InProgress
+17:41:13 UPDATING
+17:41:24 UPDATING
+17:41:35 UPDATING
+17:41:46 ACTIVE
+### [addon-rollback-kube-proxy] end 2026-12-12T17:41:46Z duration=00:00:42 rc=0

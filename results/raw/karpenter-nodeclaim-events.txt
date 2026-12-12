@@ -1,0 +1,80 @@
+F                      R                                O               M
+2026-12-12T16:33:44Z   Launched                         default-c2lll   Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:33:44Z   Launched                         default-2dvfv   Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:33:45Z   Launched                         default-j6srj   Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:33:45Z   Launched                         default-lczfp   Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:33:47Z   DisruptionBlocked                default-lczfp   Nodeclaim does not have an associated node
+2026-12-12T16:33:47Z   DisruptionBlocked                default-c2lll   Nodeclaim does not have an associated node
+2026-12-12T16:33:47Z   DisruptionBlocked                default-2dvfv   Nodeclaim does not have an associated node
+2026-12-12T16:33:47Z   DisruptionBlocked                default-j6srj   Nodeclaim does not have an associated node
+2026-12-12T16:34:01Z   Registered                       default-j6srj   Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:34:02Z   Registered                       default-c2lll   Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:34:03Z   Registered                       default-2dvfv   Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:34:03Z   Registered                       default-lczfp   Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:34:15Z   Initialized                      default-lczfp   Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:34:15Z   Ready                            default-c2lll   Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:34:15Z   Initialized                      default-c2lll   Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:34:15Z   Ready                            default-lczfp   Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:34:16Z   Ready                            default-2dvfv   Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:34:16Z   Initialized                      default-2dvfv   Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:34:34Z   Ready                            default-j6srj   Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:34:34Z   Initialized                      default-j6srj   Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:39:19Z   Unconsolidatable                 default-2dvfv   Can't replace with a cheaper node
+2026-12-12T16:39:19Z   Unconsolidatable                 default-c2lll   Can't replace with a cheaper node
+2026-12-12T16:39:19Z   Unconsolidatable                 default-lczfp   Can't replace with a cheaper node
+2026-12-12T16:39:39Z   Unconsolidatable                 default-j6srj   Can't replace with a cheaper node
+2026-12-12T16:48:45Z   DisruptionWaitingReadiness       default-ksqr7   Waiting on readiness to continue disruption
+2026-12-12T16:48:45Z   DisruptionLaunching              default-ksqr7   Launching NodeClaim: Drifted
+2026-12-12T16:48:49Z   DisruptionBlocked                default-ksqr7   Nodeclaim does not have an associated node
+2026-12-12T16:48:49Z   Launched                         default-ksqr7   Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:49:05Z   Registered                       default-ksqr7   Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:49:21Z   Ready                            default-ksqr7   Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:49:21Z   Initialized                      default-ksqr7   Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:49:22Z   DisruptionTerminating            default-c2lll   Disrupting NodeClaim: Drifted
+2026-12-12T16:49:22Z   TerminationGracePeriodExpiring   default-c2lll   All pods will be deleted by 2026-12-12T17:49:22Z
+2026-12-12T16:49:30Z   DisruptionBlocked                default-c2lll   Node is deleting or marked for deletion
+2026-12-12T16:49:33Z   Drained                          default-c2lll   Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:49:33Z   InstanceTerminating              default-c2lll   Instance is terminating
+2026-12-12T16:49:40Z   DisruptionLaunching              default-cdsv6   Launching NodeClaim: Drifted
+2026-12-12T16:49:40Z   DisruptionWaitingReadiness       default-cdsv6   Waiting on readiness to continue disruption
+2026-12-12T16:49:42Z   Launched                         default-cdsv6   Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:49:43Z   DisruptionBlocked                default-cdsv6   Nodeclaim does not have an associated node
+2026-12-12T16:49:58Z   Registered                       default-cdsv6   Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:50:03Z   Finalized                        <none>          Finalized karpenter.sh/termination
+2026-12-12T16:50:11Z   Initialized                      default-cdsv6   Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:50:11Z   Ready                            default-cdsv6   Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:50:12Z   DisruptionTerminating            default-j6srj   Disrupting NodeClaim: Drifted
+2026-12-12T16:50:12Z   TerminationGracePeriodExpiring   default-j6srj   All pods will be deleted by 2026-12-12T17:50:12Z
+2026-12-12T16:50:14Z   DisruptionBlocked                default-lczfp   Pdb prevents pod evictions (PodDisruptionBudget=[demo/web-kp-pdb])
+2026-12-12T16:50:14Z   DisruptionBlocked                default-j6srj   Node is deleting or marked for deletion
+2026-12-12T16:50:14Z   DisruptionBlocked                default-2dvfv   Pdb prevents pod evictions (PodDisruptionBudget=[demo/web-kp-pdb])
+2026-12-12T16:50:24Z   DisruptionWaitingReadiness       default-9grl4   Waiting on readiness to continue disruption
+2026-12-12T16:50:24Z   Drained                          default-j6srj   Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:50:24Z   InstanceTerminating              default-j6srj   Instance is terminating
+2026-12-12T16:50:24Z   DisruptionLaunching              default-9grl4   Launching NodeClaim: Drifted
+2026-12-12T16:50:26Z   Launched                         default-9grl4   Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:50:27Z   DisruptionBlocked                default-9grl4   Nodeclaim does not have an associated node
+2026-12-12T16:50:42Z   Registered                       default-9grl4   Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:50:56Z   Initialized                      default-9grl4   Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:50:56Z   Ready                            default-9grl4   Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:50:57Z   DisruptionBlocked                default-ksqr7   Pdb prevents pod evictions (PodDisruptionBudget=[demo/web-kp-pdb])
+2026-12-12T16:50:57Z   TerminationGracePeriodExpiring   default-2dvfv   All pods will be deleted by 2026-12-12T17:50:57Z
+2026-12-12T16:50:57Z   DisruptionTerminating            default-2dvfv   Disrupting NodeClaim: Drifted
+2026-12-12T16:51:09Z   InstanceTerminating              default-2dvfv   Instance is terminating
+2026-12-12T16:51:09Z   Drained                          default-2dvfv   Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:51:18Z   DisruptionLaunching              default-tzh6z   Launching NodeClaim: Drifted
+2026-12-12T16:51:18Z   DisruptionWaitingReadiness       default-tzh6z   Waiting on readiness to continue disruption
+2026-12-12T16:51:20Z   Launched                         default-tzh6z   Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:51:21Z   DisruptionBlocked                default-tzh6z   Nodeclaim does not have an associated node
+2026-12-12T16:51:47Z   Finalized                        <none>          Finalized karpenter.sh/termination
+2026-12-12T16:51:47Z   Registered                       default-tzh6z   Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:51:50Z   DisruptionBlocked                default-tzh6z   Node isn't initialized
+2026-12-12T16:52:08Z   Initialized                      default-tzh6z   Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:52:08Z   Ready                            default-tzh6z   Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:52:10Z   TerminationGracePeriodExpiring   default-lczfp   All pods will be deleted by 2026-12-12T17:52:10Z
+2026-12-12T16:52:10Z   DisruptionBlocked                default-lczfp   Node is deleting or marked for deletion
+2026-12-12T16:52:10Z   DisruptionTerminating            default-lczfp   Disrupting NodeClaim: Drifted
+2026-12-12T16:52:10Z   DisruptionBlocked                default-tzh6z   Node is nominated for a pending pod
+2026-12-12T16:52:22Z   Drained                          default-lczfp   Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:52:22Z   InstanceTerminating              default-lczfp   Instance is terminating
+2026-12-12T16:52:48Z   Finalized                        <none>          Finalized karpenter.sh/termination

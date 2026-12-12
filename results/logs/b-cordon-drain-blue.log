@@ -1,0 +1,36 @@
+### [b-cordon-drain-blue] start 2026-12-12T16:51:25Z : bash -c 
+kubectl cordon -l eks.amazonaws.com/nodegroup=ng-blue-1-35
+for n in $(kubectl get nodes -l eks.amazonaws.com/nodegroup=ng-blue-1-35 -o name); do
+  kubectl drain $n --ignore-daemonsets --delete-emptydir-data --timeout=10m
+done
+kubectl get pods -n demo -l app=web-b -o wide
+node/ip-10-10-117-196.ec2.internal cordoned
+node/ip-10-10-85-31.ec2.internal cordoned
+node/ip-10-10-117-196.ec2.internal already cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/aws-node-cdl7n, kube-system/eks-pod-identity-agent-hx268, kube-system/kube-proxy-vzp8k
+evicting pod kube-system/karpenter-7979746c48-86xvw
+evicting pod demo/web-b-8cbb7ffb7-t9wnj
+evicting pod demo/web-b-8cbb7ffb7-9nnjz
+error when evicting pods/"web-b-8cbb7ffb7-9nnjz" -n "demo" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/karpenter-7979746c48-86xvw evicted
+evicting pod demo/web-b-8cbb7ffb7-9nnjz
+pod/web-b-8cbb7ffb7-t9wnj evicted
+pod/web-b-8cbb7ffb7-9nnjz evicted
+node/ip-10-10-117-196.ec2.internal drained
+node/ip-10-10-85-31.ec2.internal already cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/aws-node-fzb8k, kube-system/eks-pod-identity-agent-4v6rp, kube-system/kube-proxy-w4dwb
+evicting pod kube-system/karpenter-7979746c48-v94xv
+evicting pod demo/web-b-8cbb7ffb7-n4kr2
+evicting pod demo/web-b-8cbb7ffb7-8zxnd
+error when evicting pods/"web-b-8cbb7ffb7-n4kr2" -n "demo" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.
+pod/karpenter-7979746c48-v94xv evicted
+evicting pod demo/web-b-8cbb7ffb7-n4kr2
+pod/web-b-8cbb7ffb7-8zxnd evicted
+pod/web-b-8cbb7ffb7-n4kr2 evicted
+node/ip-10-10-85-31.ec2.internal drained
+NAME                    READY   STATUS    RESTARTS   AGE   IP              NODE                           NOMINATED NODE   READINESS GATES
+web-b-8cbb7ffb7-5nhlq   1/1     Running   0          37s   10.10.85.138    ip-10-10-72-192.ec2.internal   <none>           <none>
+web-b-8cbb7ffb7-69pnb   1/1     Running   0          32s   10.10.106.215   ip-10-10-118-52.ec2.internal   <none>           <none>
+web-b-8cbb7ffb7-9rd22   1/1     Running   0          18s   10.10.80.251    ip-10-10-72-192.ec2.internal   <none>           <none>
+web-b-8cbb7ffb7-r7tls   1/1     Running   0          12s   10.10.109.152   ip-10-10-118-52.ec2.internal   <none>           <none>
+### [b-cordon-drain-blue] end 2026-12-12T16:52:08Z duration=00:00:43 rc=0

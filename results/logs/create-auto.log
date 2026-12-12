@@ -1,0 +1,44 @@
+### [create-auto] start 2026-12-12T16:11:45Z : eksctl create cluster -f cluster/auto-mode-cluster.yaml --kubeconfig results/kc-auto
+2026-12-13 01:11:47 [ℹ]  eksctl version 0.234.0-dev+b2b0d187d.2026-12-10T01:23:08Z
+2026-12-13 01:11:47 [ℹ]  using region us-east-1
+2026-12-13 01:11:48 [ℹ]  setting availability zones to [us-east-1a us-east-1d]
+2026-12-13 01:11:48 [ℹ]  subnets for us-east-1a - public:10.20.0.0/19 private:10.20.64.0/19
+2026-12-13 01:11:48 [ℹ]  subnets for us-east-1d - public:10.20.32.0/19 private:10.20.96.0/19
+2026-12-13 01:11:48 [ℹ]  using Kubernetes version 1.35
+2026-12-13 01:11:48 [ℹ]  creating EKS cluster "upgws-auto" in "us-east-1" region with 
+2026-12-13 01:11:48 [ℹ]  if you encounter any issues, check CloudFormation console or try 'eksctl utils describe-stacks --region=us-east-1 --cluster=upgws-auto'
+2026-12-13 01:11:48 [ℹ]  Kubernetes API endpoint access will use default of {publicAccess=true, privateAccess=false} for cluster "upgws-auto" in "us-east-1"
+2026-12-13 01:11:48 [ℹ]  CloudWatch logging will not be enabled for cluster "upgws-auto" in "us-east-1"
+2026-12-13 01:11:48 [ℹ]  you can enable it with 'eksctl utils update-cluster-logging --enable-types={SPECIFY-YOUR-LOG-TYPES-HERE (e.g. all)} --region=us-east-1 --cluster=upgws-auto'
+2026-12-13 01:11:48 [ℹ]  default addons metrics-server were not specified, will install them as EKS addons
+2026-12-13 01:11:48 [ℹ]  
+2 sequential tasks: { create cluster control plane "upgws-auto", 
+    2 sequential sub-tasks: { 
+        no tasks,
+        wait for control plane to become ready,
+    } 
+}
+2026-12-13 01:11:48 [ℹ]  building cluster stack "eksctl-upgws-auto-cluster"
+2026-12-13 01:11:49 [ℹ]  deploying stack "eksctl-upgws-auto-cluster"
+2026-12-13 01:12:19 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-auto-cluster"
+2026-12-13 01:12:50 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-auto-cluster"
+2026-12-13 01:13:51 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-auto-cluster"
+2026-12-13 01:14:52 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-auto-cluster"
+2026-12-13 01:15:52 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-auto-cluster"
+2026-12-13 01:16:53 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-auto-cluster"
+2026-12-13 01:17:54 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-auto-cluster"
+2026-12-13 01:18:54 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-auto-cluster"
+2026-12-13 01:19:55 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-auto-cluster"
+2026-12-13 01:20:56 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-auto-cluster"
+2026-12-13 01:21:57 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-auto-cluster"
+2026-12-13 01:22:57 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-auto-cluster"
+2026-12-13 01:23:58 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-auto-cluster"
+2026-12-13 01:26:04 [ℹ]  waiting for the control plane to become ready
+2026-12-13 01:26:05 [✔]  saved kubeconfig as "results/kc-auto"
+2026-12-13 01:26:05 [ℹ]  no tasks
+2026-12-13 01:26:05 [✔]  all EKS cluster resources for "upgws-auto" have been created
+2026-12-13 01:26:05 [ℹ]  creating addon: metrics-server
+2026-12-13 01:26:06 [ℹ]  successfully created addon: metrics-server
+2026-12-13 01:26:07 [ℹ]  kubectl command should work with "results/kc-auto", try 'kubectl --kubeconfig=results/kc-auto get nodes'
+2026-12-13 01:26:07 [✔]  EKS cluster "upgws-auto" in "us-east-1" region is ready
+### [create-auto] end 2026-12-12T16:26:07Z duration=00:14:22 rc=0

@@ -1,0 +1,8 @@
+### [rb-ng-green-to-1.35] start 2026-12-12T17:40:39Z : scripts/upgrade-mng.sh upgws-inplace ng-green-1-36 --kubernetes-version 1.35
+update-id=5bb32372-84a0-3380-b00c-90d7206eb237
+17:40:43 InProgress |  2 v1.36.7 <none>;
+17:41:34 InProgress |  2 v1.35.11 <none>; 2 v1.36.7 <none>;
+17:42:08 InProgress |  2 v1.35.11 <none>; 2 v1.36.7 true;
+17:47:00 InProgress |  2 v1.35.11 <none>; 1 v1.36.7 true;
+17:50:26 Successful |  2 v1.35.11 <none>; 1 v1.36.7 true;
+### [rb-ng-green-to-1.35] end 2026-12-12T17:50:26Z duration=00:09:47 rc=0

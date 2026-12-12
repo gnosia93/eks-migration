@@ -23,19 +23,24 @@ kubectl apply -f manifests/sample-app/app-karpenter.yaml
 | `amiSelectorTerms` | 동작 | 권장 환경 |
 |---|---|---|
 | `alias: al2023@latest` | 컨트롤 플레인 버전에 맞는 최신 AMI를 자동 선택. **컨트롤 플레인 업그레이드 직후, 그리고 새 AMI가 나올 때마다 자동으로 Drift 발생** | 개발/테스트 |
-| `alias: al2023@v20261201` | 특정 AMI 버전으로 고정. 값을 바꿀 때만 Drift 발생 | **운영 (권장)** |
-| `id: ami-xxxx` / `tags:` | 직접 빌드한 AMI 등 | 커스텀 AMI |
+| `alias: al2023@v20261210` | 날짜 버전 고정. 새 AMI가 나와도 Drift가 없지만, **컨트롤 플레인 업그레이드 시에는 Drift 발생** | 운영 (CP 업그레이드와 노드 교체를 함께 진행해도 될 때) |
+| `id: ami-xxxx` | AMI ID 고정. **값을 바꿀 때만** Drift 발생 | **운영 (교체 시점을 완전히 제어할 때)** |
+| `tags:` / `name:` | 직접 빌드한 AMI 등 | 커스텀 AMI |
 
-> `@vYYYYMMDD` 형식으로 고정하면 Karpenter는 **현재 컨트롤 플레인 버전**에 해당하는 그 날짜의 AMI를 고릅니다.
-> 따라서 컨트롤 플레인을 1.36으로 올린 뒤에는, 1.36용 AMI가 존재하는 날짜로 값을 바꿔야 노드가 교체됩니다.
+> **실측 결과 (중요)**: `al2023@v20261210`처럼 버전을 고정해도, alias는 **현재 컨트롤 플레인 버전**의 AMI(`...-1.36-v20261210`)로 해석됩니다.
+> 그래서 **컨트롤 플레인을 업그레이드하면 Drift가 자동으로 발생합니다**. 이번 실습에서는 컨트롤 플레인 업그레이드가 끝나고 약 3분 44초 뒤에 노드 교체가 시작됐습니다.
+> 컨트롤 플레인 업그레이드와 노드 교체 시점을 **분리**하려면 `amiSelectorTerms`에 `id: ami-xxxx`(1.35 AMI)처럼 **AMI ID로 고정**하고, 원하는 시점에 1.36 AMI ID로 바꾸세요.
 
 ## 5.3 업그레이드 절차
 
 ```bash
-# 1) 컨트롤 플레인 업그레이드 (03 문서)
-# 2) NodeClass AMI 값을 1.36용 버전으로 변경 → Drift 발생
-export AMI_VERSION=<1.36용 버전>
-envsubst < manifests/karpenter/nodepool.yaml | kubectl apply -f -
+# (alias 버전 고정인 경우) 컨트롤 플레인만 업그레이드하면 자동으로 Drift
+scripts/upgrade-cp.sh upgws-inplace 1.36
+
+# (AMI ID 고정인 경우) 컨트롤 플레인 업그레이드 후, 원하는 시점에 1.36 AMI ID로 변경 → Drift
+aws ssm get-parameter --name /aws/service/eks/optimized-ami/1.36/amazon-linux-2023/x86_64/standard/recommended/image_id \
+  --query Parameter.Value --output text
+kubectl edit ec2nodeclass default      # amiSelectorTerms[0].id 변경
 
 # 3) 진행 관찰
 kubectl get nodeclaims -w
@@ -62,5 +67,18 @@ template:
 
 ## 5.5 롤백
 
-AMI 값을 이전 버전으로 되돌리면 Drift가 다시 발생해 이전 AMI 노드로 교체됩니다.
-단, 노드 버전이 컨트롤 플레인보다 높아지면 안 되고, 컨트롤 플레인 자체는 되돌릴 수 없습니다.
+- 노드만 되돌릴 때: `amiSelectorTerms`를 이전 AMI(**1.35 AMI ID**)로 바꾸면 Drift로 이전 AMI 노드로 교체됩니다.
+  alias를 쓰면 컨트롤 플레인 버전(1.36)으로 해석되므로, 1.35 노드로 되돌리려면 **반드시 `id:`로 지정**해야 합니다.
+- 컨트롤 플레인까지 되돌릴 때: 노드를 먼저 1.35로 되돌린 다음(skew 정책상 노드가 CP보다 높으면 안 됨) `update-cluster-version --kubernetes-version 1.35`를 실행합니다.
+
+## 5.6 실습 측정 결과
+
+| 단계 | 소요 시간 | 가용성 |
+|---|---|---|
+| CP 업그레이드 완료 → 첫 Drift 교체 시작 (alias 버전 고정) | 3분 44초 | - |
+| Drift 교체 (4대, budget `nodes: 1`) | 3분 40초 | 100% |
+| 롤백: EC2NodeClass를 1.35 AMI ID로 → 4대 교체 | 5분 11초 | 100% |
+
+- `id:`로 지정하면 `amiFamily`가 필수입니다. 빠뜨리면 `must specify amiFamily if amiSelectorTerms does not contain an alias` 오류가 납니다 (`manifests/karpenter/nodeclass-rollback-1.35.yaml` 참고).
+
+![drift](../results/screenshots/40-karpenter-drift-events.png)

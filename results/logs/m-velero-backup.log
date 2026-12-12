@@ -1,0 +1,6 @@
+### [m-velero-backup] start 2026-12-12T17:21:29Z : velero --kubecontext kind-onprem backup create legacy-20261213022129 --include-namespaces legacy --default-volumes-to-fs-backup --wait
+Backup request "legacy-20261213022129" submitted successfully.
+Waiting for backup to complete. You may safely press ctrl-c to stop waiting - your backup will continue in the background.
+...................
+Backup completed with status: Completed. You may check for more information using the commands `velero backup describe legacy-20261213022129` and `velero backup logs legacy-20261213022129`.
+### [m-velero-backup] end 2026-12-12T17:21:49Z duration=00:00:20 rc=0

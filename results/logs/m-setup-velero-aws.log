@@ -1,0 +1,4 @@
+### [m-setup-velero-aws] start 2026-12-12T17:06:03Z : scripts/migration/setup-velero-aws.sh upgws-velero-111122223333 upgws-green
+2026-12-13 02:06:49 [ℹ]  all tasks were completed successfully
+bucket=upgws-velero-111122223333 ready
+### [m-setup-velero-aws] end 2026-12-12T17:06:49Z duration=00:00:46 rc=0

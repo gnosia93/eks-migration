@@ -1,0 +1,7 @@
+### [e-traffic-shift] start 2026-12-12T16:53:33Z : bash /tmp/bg-run.sh
+16:54:06 weights blue=100 green=0 (change /change/C00195293IOCOOZFIPE5H INSYNC)
+16:57:08 weights blue=50 green=50 (change /change/C015779838BVP0FTKJZ1R INSYNC)
+17:00:11 weights blue=0 green=100 (change /change/C01251123V3PRH85MUKEX INSYNC)
+rollback 시뮬레이션
+17:02:43 weights blue=100 green=0 (change /change/C03799681WFGG0K6TNBBK INSYNC)
+### [e-traffic-shift] end 2026-12-12T17:04:43Z duration=00:11:10 rc=0

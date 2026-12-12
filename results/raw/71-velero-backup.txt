@@ -1,0 +1,91 @@
+Name:         legacy-20261213022129
+Namespace:    velero
+Labels:       velero.io/storage-location=default
+Annotations:  velero.io/resource-timeout=10m0s
+              velero.io/source-cluster-k8s-gitversion=v1.37.0
+              velero.io/source-cluster-k8s-major-version=1
+              velero.io/source-cluster-k8s-minor-version=37
+
+Phase:  Completed
+
+
+Namespaces:
+  Included:  legacy
+  Excluded:  <none>
+
+Resources:
+  Included cluster-scoped:    <none>
+  Excluded cluster-scoped:    volumesnapshotcontents.snapshot.storage.k8s.io
+  Included namespace-scoped:  *
+  Excluded namespace-scoped:  volumesnapshots.snapshot.storage.k8s.io
+
+Label selector:  <none>
+
+Or label selector:  <none>
+
+Storage Location:  default
+
+Velero-Native Snapshot PVs:    auto
+File System Backup (Default):  true
+Snapshot Move Data:            false
+Data Mover:                    velero-fs
+Backup Type:                   Incremental
+
+TTL:  720h0m0s
+
+CSISnapshotTimeout:    10m0s
+ItemOperationTimeout:  4h0m0s
+
+Hooks:  <none>
+
+Backup Format Version:  1.1.0
+
+Started:    2026-12-13 02:21:29 +0900 KST
+Completed:  2026-12-13 02:21:49 +0900 KST
+
+Expiration:  2027-01-12 02:21:29 +0900 KST
+
+Total items to be backed up:  19
+Items backed up:              19
+
+Resource List:
+  apps/v1/Deployment:
+    - legacy/legacy
+  apps/v1/ReplicaSet:
+    - legacy/legacy-7cf78d6cf5
+  v1/ConfigMap:
+    - legacy/kube-root-ca.crt
+    - legacy/legacy-config
+  v1/Event:
+    - legacy/data.18f0915008027fdb
+    - legacy/data.18f0915008e3ff8f
+    - legacy/data.18f0915008f86707
+    - legacy/data.18f09150bd2e5b5a
+    - legacy/legacy-7cf78d6cf5-d4fl9.18f09150f7e27fc8
+    - legacy/legacy-7cf78d6cf5-d4fl9.18f091510dd745c0
+    - legacy/legacy-7cf78d6cf5-d4fl9.18f091510e30a6ef
+    - legacy/legacy-7cf78d6cf5-d4fl9.18f091511079ec5d
+    - legacy/legacy-7cf78d6cf5.18f09150089deedf
+    - legacy/legacy.18f09150085cad24
+  v1/Namespace:
+    - legacy
+  v1/PersistentVolume:
+    - pvc-9b9d9bbc-59b3-425c-afef-d97b7a42815f
+  v1/PersistentVolumeClaim:
+    - legacy/data
+  v1/Pod:
+    - legacy/legacy-7cf78d6cf5-d4fl9
+  v1/ServiceAccount:
+    - legacy/default
+
+Backup Volumes:
+  Velero-Native Snapshots: <none included>
+
+  CSI Snapshots: <none included>
+
+  Pod Volume Backups - kopia:
+    Completed:
+      legacy/legacy-7cf78d6cf5-d4fl9: data (size: 469, incremental size: 469)
+
+HooksAttempted:  0
+HooksFailed:     0

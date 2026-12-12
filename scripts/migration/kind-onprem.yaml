@@ -1,0 +1,7 @@
+# "온프레미스" 역할의 로컬 kind 클러스터
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: onprem
+nodes:
+  - role: control-plane
+  - role: worker

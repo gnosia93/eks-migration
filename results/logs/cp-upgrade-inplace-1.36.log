@@ -1,0 +1,32 @@
+### [cp-upgrade-inplace-1.36] start 2026-12-12T16:39:15Z : scripts/upgrade-cp.sh upgws-inplace 1.36
+{
+    "update": {
+        "id": "a4c31a08-00ae-3a51-98c5-2e3b6edb0668",
+        "status": "InProgress",
+        "type": "VersionUpdate",
+        "params": [
+            {
+                "type": "Version",
+                "value": "1.36"
+            },
+            {
+                "type": "PlatformVersion",
+                "value": "eks.19"
+            }
+        ],
+        "createdAt": "2026-12-13T01:39:17.945000+09:00",
+        "errors": []
+    }
+}
+update-id=a4c31a08-00ae-3a51-98c5-2e3b6edb0668 type=VersionUpdate
+16:39:20 update=InProgress cluster=ACTIVE	1.35	eks.29
+16:39:37 update=InProgress cluster=UPDATING	1.35	eks.29
+Exception ignored in stmt_dealloc():
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/json/decoder.py", line 374, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+sqlite3.InternalError: cannot finalize statement
+16:44:44 update=InProgress cluster=ACTIVE	1.36	eks.19
+16:45:01 update=Successful cluster=ACTIVE	1.36	eks.19
+### [cp-upgrade-inplace-1.36] end 2026-12-12T16:45:01Z duration=00:05:46 rc=0

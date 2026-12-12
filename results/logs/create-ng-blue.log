@@ -1,0 +1,30 @@
+### [create-ng-blue] start 2026-12-12T16:29:52Z : eksctl create nodegroup --cluster upgws-inplace --name ng-blue-1-35 --node-ami-family AmazonLinux2023 --node-type m6i.large --nodes 2 --nodes-min 2 --nodes-max 4 --node-private-networking --node-labels role=bg
+2026-12-13 01:29:54 [ℹ]  will use version 1.35 for new nodegroup(s) based on control plane version
+2026-12-13 01:30:00 [ℹ]  nodegroup "ng-blue-1-35" will use "" [AmazonLinux2023/1.35]
+2026-12-13 01:30:02 [ℹ]  1 existing nodegroup(s) (mng-1-35) will be excluded
+2026-12-13 01:30:02 [ℹ]  1 nodegroup (ng-blue-1-35) was included (based on the include/exclude rules)
+2026-12-13 01:30:02 [ℹ]  will create a CloudFormation stack for each of 1 managed nodegroups in cluster "upgws-inplace"
+2026-12-13 01:30:03 [ℹ]  
+2 sequential tasks: { fix cluster compatibility, 1 task: { 1 task: { create managed nodegroup "ng-blue-1-35" } } 
+}
+2026-12-13 01:30:03 [ℹ]  checking cluster stack for missing resources
+2026-12-13 01:30:04 [ℹ]  cluster stack has all required resources
+2026-12-13 01:30:05 [ℹ]  building managed nodegroup stack "eksctl-upgws-inplace-nodegroup-ng-blue-1-35"
+2026-12-13 01:30:06 [ℹ]  deploying stack "eksctl-upgws-inplace-nodegroup-ng-blue-1-35"
+2026-12-13 01:30:06 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-blue-1-35"
+2026-12-13 01:30:37 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-blue-1-35"
+2026-12-13 01:31:10 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-blue-1-35"
+2026-12-13 01:32:54 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-blue-1-35"
+2026-12-13 01:32:54 [ℹ]  no tasks
+2026-12-13 01:32:54 [✔]  created 0 nodegroup(s) in cluster "upgws-inplace"
+2026-12-13 01:32:55 [ℹ]  nodegroup "ng-blue-1-35" has 2 node(s)
+2026-12-13 01:32:55 [ℹ]  node "ip-10-10-117-196.ec2.internal" is ready
+2026-12-13 01:32:55 [ℹ]  node "ip-10-10-85-31.ec2.internal" is ready
+2026-12-13 01:32:55 [ℹ]  waiting for at least 2 node(s) to become ready in "ng-blue-1-35"
+2026-12-13 01:32:56 [ℹ]  nodegroup "ng-blue-1-35" has 2 node(s)
+2026-12-13 01:32:56 [ℹ]  node "ip-10-10-117-196.ec2.internal" is ready
+2026-12-13 01:32:56 [ℹ]  node "ip-10-10-85-31.ec2.internal" is ready
+2026-12-13 01:32:56 [✔]  created 1 managed nodegroup(s) in cluster "upgws-inplace"
+2026-12-13 01:32:58 [ℹ]  checking security group configuration for all nodegroups
+2026-12-13 01:32:58 [ℹ]  all nodegroups have up-to-date cloudformation templates
+### [create-ng-blue] end 2026-12-12T16:32:58Z duration=00:03:06 rc=0

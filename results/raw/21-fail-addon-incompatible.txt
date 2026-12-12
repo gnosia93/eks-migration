@@ -1,0 +1,2 @@
+
+An error occurred (InvalidParameterException) when calling the UpdateAddon operation: Addon version specified is not supported

@@ -1,0 +1,30 @@
+### [b-create-ng-green] start 2026-12-12T16:47:33Z : eksctl create nodegroup --cluster upgws-inplace --name ng-green-1-36 --node-ami-family AmazonLinux2023 --node-type m6i.large --nodes 2 --nodes-min 2 --nodes-max 4 --node-private-networking --node-labels role=bg
+2026-12-13 01:47:35 [ℹ]  will use version 1.36 for new nodegroup(s) based on control plane version
+2026-12-13 01:47:41 [ℹ]  nodegroup "ng-green-1-36" will use "" [AmazonLinux2023/1.36]
+2026-12-13 01:47:44 [ℹ]  2 existing nodegroup(s) (mng-1-35,ng-blue-1-35) will be excluded
+2026-12-13 01:47:44 [ℹ]  1 nodegroup (ng-green-1-36) was included (based on the include/exclude rules)
+2026-12-13 01:47:44 [ℹ]  will create a CloudFormation stack for each of 1 managed nodegroups in cluster "upgws-inplace"
+2026-12-13 01:47:45 [ℹ]  
+2 sequential tasks: { fix cluster compatibility, 1 task: { 1 task: { create managed nodegroup "ng-green-1-36" } } 
+}
+2026-12-13 01:47:45 [ℹ]  checking cluster stack for missing resources
+2026-12-13 01:47:47 [ℹ]  cluster stack has all required resources
+2026-12-13 01:47:49 [ℹ]  building managed nodegroup stack "eksctl-upgws-inplace-nodegroup-ng-green-1-36"
+2026-12-13 01:47:50 [ℹ]  deploying stack "eksctl-upgws-inplace-nodegroup-ng-green-1-36"
+2026-12-13 01:47:50 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-green-1-36"
+2026-12-13 01:48:21 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-green-1-36"
+2026-12-13 01:49:21 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-green-1-36"
+2026-12-13 01:50:22 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-green-1-36"
+2026-12-13 01:50:23 [ℹ]  no tasks
+2026-12-13 01:50:23 [✔]  created 0 nodegroup(s) in cluster "upgws-inplace"
+2026-12-13 01:50:23 [ℹ]  nodegroup "ng-green-1-36" has 2 node(s)
+2026-12-13 01:50:23 [ℹ]  node "ip-10-10-118-52.ec2.internal" is ready
+2026-12-13 01:50:23 [ℹ]  node "ip-10-10-72-192.ec2.internal" is ready
+2026-12-13 01:50:23 [ℹ]  waiting for at least 2 node(s) to become ready in "ng-green-1-36"
+2026-12-13 01:50:24 [ℹ]  nodegroup "ng-green-1-36" has 2 node(s)
+2026-12-13 01:50:24 [ℹ]  node "ip-10-10-118-52.ec2.internal" is ready
+2026-12-13 01:50:24 [ℹ]  node "ip-10-10-72-192.ec2.internal" is ready
+2026-12-13 01:50:24 [✔]  created 1 managed nodegroup(s) in cluster "upgws-inplace"
+2026-12-13 01:50:26 [ℹ]  checking security group configuration for all nodegroups
+2026-12-13 01:50:26 [ℹ]  all nodegroups have up-to-date cloudformation templates
+### [b-create-ng-green] end 2026-12-12T16:50:26Z duration=00:02:53 rc=0

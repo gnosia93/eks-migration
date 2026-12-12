@@ -1,0 +1,4 @@
+### [addon-inplace-eks-pod-identity-agent] start 2026-12-12T16:46:02Z : scripts/upgrade-addon.sh upgws-inplace eks-pod-identity-agent 1.36
+eks-pod-identity-agent: v1.5.0-eksbuild.3 -> v1.5.0-eksbuild.3
+already at v1.5.0-eksbuild.3
+### [addon-inplace-eks-pod-identity-agent] end 2026-12-12T16:46:05Z duration=00:00:03 rc=0

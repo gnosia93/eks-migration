@@ -1,0 +1,4 @@
+### [addon-inplace-coredns] start 2026-12-12T16:46:00Z : scripts/upgrade-addon.sh upgws-inplace coredns 1.36
+coredns: v1.14.7-eksbuild.44 -> v1.14.7-eksbuild.44
+already at v1.14.7-eksbuild.44
+### [addon-inplace-coredns] end 2026-12-12T16:46:02Z duration=00:00:02 rc=0

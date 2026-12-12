@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prober-kp
+  namespace: demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: prober-kp}
+  template:
+    metadata:
+      labels: {app: prober-kp}
+    spec:
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels: {app: prober-kp}
+      containers:
+        - name: prober-kp
+          image: public.ecr.aws/docker/library/busybox:stable
+          command:
+            - sh
+            - -c
+            - |
+              i=0
+              while true; do
+                i=$((i+1))
+                if wget -q -T 2 -O /dev/null $URL; then
+                  echo "$(date +%s) OK $HOSTNAME $i"
+                else
+                  echo "$(date +%s) FAIL $HOSTNAME $i"
+                fi
+                sleep 0.5
+              done
+          env:
+            - name: URL
+              value: http://web-kp.demo.svc.cluster.local/
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prober-b
+  namespace: demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: prober-b}
+  template:
+    metadata:
+      labels: {app: prober-b}
+    spec:
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels: {app: prober-b}
+      containers:
+        - name: prober-b
+          image: public.ecr.aws/docker/library/busybox:stable
+          command:
+            - sh
+            - -c
+            - |
+              i=0
+              while true; do
+                i=$((i+1))
+                if wget -q -T 2 -O /dev/null $URL; then
+                  echo "$(date +%s) OK $HOSTNAME $i"
+                else
+                  echo "$(date +%s) FAIL $HOSTNAME $i"
+                fi
+                sleep 0.5
+              done
+          env:
+            - name: URL
+              value: http://web-b.demo.svc.cluster.local/
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+---

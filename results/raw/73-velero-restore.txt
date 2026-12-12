@@ -1,0 +1,50 @@
+Name:         legacy-20261213021712-restore
+Namespace:    velero
+Labels:       <none>
+Annotations:  <none>
+
+Phase:                       Completed
+Total items to be restored:  9
+Items restored:              9
+
+Started:    2026-12-13 02:17:52 +0900 KST
+Completed:  2026-12-13 02:17:53 +0900 KST
+
+Warnings:
+  Velero:     <none>
+  Cluster:    <none>
+  Namespaces:
+    legacy:  could not restore, ConfigMap:kube-root-ca.crt already exists. Warning: the in-cluster version is different than the backed-up version
+
+Backup:  legacy-20261213021712
+
+Namespaces:
+  Included:  all namespaces found in the backup
+  Excluded:  <none>
+
+Resources:
+  Included:        *
+  Excluded:        nodes, events, events.events.k8s.io, backups.velero.io, restores.velero.io, resticrepositories.velero.io, csinodes.storage.k8s.io, volumeattachments.storage.k8s.io, backuprepositories.velero.io
+  Cluster-scoped:  auto
+
+Namespace mappings:  <none>
+
+Label selector:  <none>
+
+Or label selector:  <none>
+
+Restore PVs:  auto
+
+CSI Snapshot Restores: <none included>
+
+Existing Resource Policy:      <none>
+Existing Volume Data Policy:   <none>
+ItemOperationTimeout:          4h0m0s
+
+Preserve Service NodePorts:  auto
+
+Uploader config:
+
+
+HooksAttempted:   0
+HooksFailed:      0

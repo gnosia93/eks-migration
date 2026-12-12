@@ -1,0 +1,40 @@
+### [install-karpenter] start 2026-12-12T16:29:52Z : scripts/install-karpenter.sh upgws-inplace 1.15.4
+
+Waiting for changeset to be created..
+Waiting for stack create/update to complete
+Successfully created/updated stack - Karpenter-upgws-inplace
+2026-12-13 01:31:38 [ℹ]  1 task: { 
+    2 sequential sub-tasks: { 
+        create IAM role for pod identity association for service account "kube-system/karpenter",
+        create pod identity association for service account "kube-system/karpenter",
+    } }2026-12-13 01:31:39 [ℹ]  deploying stack "eksctl-upgws-inplace-podidentityrole-kube-system-karpenter"
+2026-12-13 01:31:39 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-podidentityrole-kube-system-karpenter"
+2026-12-13 01:32:10 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-podidentityrole-kube-system-karpenter"
+2026-12-13 01:32:11 [ℹ]  created pod identity association for service account "karpenter" in namespace "kube-system"
+2026-12-13 01:32:11 [ℹ]  all tasks were completed successfully
+{
+    "accessEntry": {
+        "clusterName": "upgws-inplace",
+        "principalArn": "arn:aws:iam::111122223333:role/KarpenterNodeRole-upgws-inplace",
+        "kubernetesGroups": [
+            "system:nodes"
+        ],
+        "accessEntryArn": "arn:aws:eks:us-east-1:111122223333:access-entry/upgws-inplace/role/111122223333/KarpenterNodeRole-upgws-inplace/a4d1358c-8477-b25b-a38e-ca5041cc1d06",
+        "createdAt": "2026-12-13T01:32:12.689000+09:00",
+        "modifiedAt": "2026-12-13T01:32:12.689000+09:00",
+        "tags": {},
+        "username": "system:node:{{EC2PrivateDNSName}}",
+        "type": "EC2_LINUX"
+    }
+}
+Release "karpenter" does not exist. Installing it now.
+Pulled: public.ecr.aws/karpenter/karpenter:1.15.4
+Digest: sha256:4140326351e02d8e074d85ec4be90e1ff86d01c22f878b0231b4e69aabc840e2
+NAME: karpenter
+LAST DEPLOYED: Sun Dec 13 01:32:35 2026
+NAMESPACE: kube-system
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+### [install-karpenter] end 2026-12-12T16:32:57Z duration=00:03:05 rc=0

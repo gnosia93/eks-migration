@@ -1,0 +1,11 @@
+# Velero 복원 시 StorageClass 변환: 소스(kind 'standard') -> EKS 'gp3'
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: change-storage-class-config
+  namespace: velero
+  labels:
+    velero.io/plugin-config: ""
+    velero.io/change-storage-class: RestoreItemAction
+data:
+  standard: gp3

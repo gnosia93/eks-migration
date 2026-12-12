@@ -1,0 +1,13 @@
+----------------------------------------------------------------
+|                         ListInsights                         |
++---------+----------------------------------------------------+
+|  WARNING|  Auto rollback NodePool disruption budget          |
+|  PASSING|  Cluster health rollback compatibility             |
+|  PASSING|  API usage rollback compatibility                  |
+|  PASSING|  Auto rollback PodDisruptionBudget compatibility   |
+|  WARNING|  Kubelet version rollback compatibility            |
+|  PASSING|  Auto rollback pod disruption annotation           |
+|  PASSING|  EKS add-on version rollback compatibility         |
+|  PASSING|  kube-proxy version rollback compatibility         |
+|  PASSING|  Auto rollback node disruption annotation          |
++---------+----------------------------------------------------+

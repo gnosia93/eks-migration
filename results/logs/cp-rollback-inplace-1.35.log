@@ -1,0 +1,25 @@
+### [cp-rollback-inplace-1.35] start 2026-12-12T18:15:07Z : scripts/upgrade-cp.sh upgws-inplace 1.35
+{
+    "update": {
+        "id": "6afd1d77-c7a7-3546-8fe1-027b92e2a1dd",
+        "status": "InProgress",
+        "type": "VersionRollback",
+        "params": [
+            {
+                "type": "Version",
+                "value": "1.35"
+            },
+            {
+                "type": "PlatformVersion",
+                "value": "eks.29"
+            }
+        ],
+        "createdAt": "2026-12-13T03:15:09.244000+09:00",
+        "errors": []
+    }
+}
+update-id=6afd1d77-c7a7-3546-8fe1-027b92e2a1dd type=VersionRollback
+18:15:11 update=InProgress cluster=ACTIVE	1.36	eks.19
+18:15:28 update=InProgress cluster=UPDATING	1.36	eks.19
+18:22:02 update=Successful cluster=ACTIVE	1.35	eks.29
+### [cp-rollback-inplace-1.35] end 2026-12-12T18:22:02Z duration=00:06:55 rc=0

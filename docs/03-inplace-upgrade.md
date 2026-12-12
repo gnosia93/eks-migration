@@ -43,7 +43,7 @@ Terraform (`terraform-aws-modules/eks`)을 쓴다면 `kubernetes_version`(v21 �
 
 - EKS가 새 버전의 API 서버와 etcd 구성을 준비하고, 상태 점검을 통과하면 엔드포인트를 전환합니다.
 - 상태 점검에 실패하면 **EKS가 자동으로 이전 상태로 되돌리고** 업데이트를 `Failed`로 표시합니다. 클러스터는 기존 버전 그대로 계속 동작합니다.
-- 성공한 뒤에는 **다운그레이드할 수 없습니다**.
+- 성공한 뒤에도 **7일 이내에는 N-1로 롤백할 수 있습니다** ([08 문서](08-failure-and-rollback.md)).
 
 ## 3.3 애드온 업그레이드
 
@@ -58,7 +58,8 @@ done
 
 - `--resolve-conflicts PRESERVE`: 사용자가 직접 바꾼 설정(예: CoreDNS ConfigMap)을 유지합니다. `OVERWRITE`를 쓰면 기본값으로 덮어씁니다.
 - VPC CNI는 **한 번에 마이너 버전 1단계씩** 올리는 것을 권장합니다.
-- kube-proxy는 **노드의 kubelet 버전보다 높으면 안 되는** 제약이 있습니다. 노드를 먼저 올리거나, 노드와 같은 버전을 유지하세요.
+- kube-proxy는 kube-apiserver보다 높으면 안 되고, kubelet과는 ±3 마이너 버전까지 허용됩니다. EKS는 kube-proxy를 **클러스터 버전과 같게** 맞추라고 권장합니다.
+- 실측: 1.35 클러스터에 1.37용 kube-proxy를 지정하면 `InvalidParameterException: Addon version specified is not supported`로 **API 단계에서 거부**됩니다. 클러스터에는 아무 영향이 없습니다.
 
 ## 3.4 Managed Node Group 롤링 업그레이드
 
@@ -74,12 +75,13 @@ MNG 업그레이드는 다음 4단계로 진행됩니다.
 |---|---|
 | Setup | 새 Launch Template 버전 생성, ASG가 새 버전을 쓰도록 변경 |
 | Scale up | `maxUnavailable` 만큼 새 노드를 먼저 추가 (최대 AZ 수 × 2) |
-| Upgrade | 기존 노드를 무작위로 골라 cordon → drain (**PDB 준수, 노드당 최대 15분**) → 종료 |
+| Upgrade | 기존 노드를 cordon → drain (**PDB 준수**, 노드당 15분 기준으로 재시도) → 종료 |
 | Scale down | 원래 desired 크기로 축소 |
 
 - `updateConfig.maxUnavailable` / `maxUnavailablePercentage`: 동시에 교체할 노드 수 (최대 100)
 - `updateConfig.updateStrategy`: `DEFAULT`(새 노드 먼저 추가) / `MINIMAL`(추가 없이 교체, 용량·IP가 부족한 환경용)
-- PDB 때문에 15분 안에 drain이 끝나지 않으면 **`PodEvictionFailure`로 업그레이드가 실패**합니다. `--force`를 쓰면 PDB를 무시하고 강제로 축출합니다.
+- PDB 때문에 drain이 끝나지 않으면 **`PodEvictionFailure`로 업그레이드가 실패**합니다. `--force`를 쓰면 PDB를 무시하고 강제로 축출합니다.
+- **실측(F1)**: 약 22분 동안 재시도한 뒤 기존 노드를 uncordon하고 새 노드를 제거해 **원래 상태로 자동 원복**했습니다. 업데이트는 32분 7초 만에 `Failed`가 되었고, 서비스 가용성은 100%였습니다 ([08 문서](08-failure-and-rollback.md)).
 
 ## 3.5 그 밖의 데이터 플레인
 
@@ -91,4 +93,12 @@ MNG 업그레이드는 다음 4단계로 진행됩니다.
 
 ## 3.6 실습 측정 결과
 
-실제 소요 시간과 가용성은 [`results/RESULTS.md`](../results/RESULTS.md)를 참고하세요.
+| 단계 | 소요 시간 | 서비스 가용성 |
+|---|---|---|
+| 컨트롤 플레인 1.35 → 1.36 | 5분 46초 | API 100%, 앱 100% |
+| kube-proxy v1.35.3 → v1.36.0 (나머지 애드온은 이미 호환) | 32초 | 100% |
+| MNG 롤링 (3대, maxUnavailable 1) | 15분 42초 | 100% |
+
+![console](../results/screenshots/30-console-cp-upgrading.png)
+
+자세한 내용은 [`results/RESULTS.md`](../results/RESULTS.md)를 참고하세요.

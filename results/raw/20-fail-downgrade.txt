@@ -1,0 +1,2 @@
+
+An error occurred (InvalidParameterException) when calling the UpdateClusterVersion operation: Cluster is not eligible for rollback. Cluster in initial Kubernetes Version or rollback Version is not valid. Only single rollback from N to N-1 is allowed.

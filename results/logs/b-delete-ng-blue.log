@@ -1,0 +1,13 @@
+### [b-delete-ng-blue] start 2026-12-12T16:52:14Z : eksctl delete nodegroup --cluster upgws-inplace --name ng-blue-1-35 --drain=false --wait
+2026-12-13 01:52:17 [ℹ]  1 nodegroup (ng-blue-1-35) was included (based on the include/exclude rules)
+2026-12-13 01:52:17 [ℹ]  will delete 1 nodegroups from cluster "upgws-inplace"
+2026-12-13 01:52:19 [ℹ]  1 task: { 1 task: { delete nodegroup "ng-blue-1-35" } }
+2026-12-13 01:52:19 [ℹ]  will delete stack "eksctl-upgws-inplace-nodegroup-ng-blue-1-35"
+2026-12-13 01:52:19 [ℹ]  waiting for stack "eksctl-upgws-inplace-nodegroup-ng-blue-1-35" to get deleted
+2026-12-13 01:52:20 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-blue-1-35"
+2026-12-13 01:52:50 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-blue-1-35"
+2026-12-13 01:53:42 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-blue-1-35"
+2026-12-13 01:54:51 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-blue-1-35"
+2026-12-13 01:56:50 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-blue-1-35"
+2026-12-13 01:56:50 [✔]  deleted 1 nodegroup(s) from cluster "upgws-inplace"
+### [b-delete-ng-blue] end 2026-12-12T16:56:50Z duration=00:04:36 rc=0

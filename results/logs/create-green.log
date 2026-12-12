@@ -1,0 +1,84 @@
+### [create-green] start 2026-12-12T16:17:51Z : eksctl create cluster -f cluster/green-cluster.yaml --kubeconfig results/kc-green
+2026-12-13 01:17:52 [ℹ]  eksctl version 0.234.0-dev+b2b0d187d.2026-12-10T01:23:08Z
+2026-12-13 01:17:52 [ℹ]  using region us-east-1
+2026-12-13 01:17:53 [ℹ]  setting availability zones to [us-east-1b us-east-1c]
+2026-12-13 01:17:53 [ℹ]  subnets for us-east-1b - public:10.30.0.0/19 private:10.30.64.0/19
+2026-12-13 01:17:53 [ℹ]  subnets for us-east-1c - public:10.30.32.0/19 private:10.30.96.0/19
+2026-12-13 01:17:53 [ℹ]  nodegroup "mng-1-37" will use "" [AmazonLinux2023/1.37]
+2026-12-13 01:17:53 [!]  Auto Mode will be enabled by default in an upcoming release of eksctl. This means managed node groups and managed networking add-ons will no longer be created by default. To maintain current behavior, explicitly set 'autoModeConfig.enabled: false' in your cluster configuration. Learn more: https://eksctl.io/usage/auto-mode/
+2026-12-13 01:17:53 [ℹ]  using Kubernetes version 1.37
+2026-12-13 01:17:53 [ℹ]  creating EKS cluster "upgws-green" in "us-east-1" region with managed nodes
+2026-12-13 01:17:53 [ℹ]  1 nodegroup (mng-1-37) was included (based on the include/exclude rules)
+2026-12-13 01:17:53 [ℹ]  will create a CloudFormation stack for cluster itself and 1 managed nodegroup stack(s)
+2026-12-13 01:17:53 [ℹ]  if you encounter any issues, check CloudFormation console or try 'eksctl utils describe-stacks --region=us-east-1 --cluster=upgws-green'
+2026-12-13 01:17:53 [ℹ]  Kubernetes API endpoint access will use default of {publicAccess=true, privateAccess=false} for cluster "upgws-green" in "us-east-1"
+2026-12-13 01:17:53 [ℹ]  CloudWatch logging will not be enabled for cluster "upgws-green" in "us-east-1"
+2026-12-13 01:17:53 [ℹ]  you can enable it with 'eksctl utils update-cluster-logging --enable-types={SPECIFY-YOUR-LOG-TYPES-HERE (e.g. all)} --region=us-east-1 --cluster=upgws-green'
+2026-12-13 01:17:53 [ℹ]  default addons metrics-server were not specified, will install them as EKS addons
+2026-12-13 01:17:53 [ℹ]  
+2 sequential tasks: { create cluster control plane "upgws-green", 
+    2 sequential sub-tasks: { 
+        5 sequential sub-tasks: { 
+            1 task: { create addons },
+            wait for control plane to become ready,
+            associate IAM OIDC provider,
+            no tasks,
+            update VPC CNI to use IRSA if required,
+        },
+        create managed nodegroup "mng-1-37",
+    } 
+}
+2026-12-13 01:17:53 [ℹ]  building cluster stack "eksctl-upgws-green-cluster"
+2026-12-13 01:17:55 [ℹ]  deploying stack "eksctl-upgws-green-cluster"
+2026-12-13 01:18:25 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-cluster"
+2026-12-13 01:18:55 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-cluster"
+2026-12-13 01:19:56 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-cluster"
+2026-12-13 01:20:57 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-cluster"
+2026-12-13 01:21:57 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-cluster"
+2026-12-13 01:22:58 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-cluster"
+2026-12-13 01:23:59 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-cluster"
+2026-12-13 01:24:59 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-cluster"
+2026-12-13 01:26:00 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-cluster"
+2026-12-13 01:27:01 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-cluster"
+2026-12-13 01:28:02 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-cluster"
+2026-12-13 01:29:02 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-cluster"
+2026-12-13 01:30:03 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-cluster"
+2026-12-13 01:31:04 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-cluster"
+2026-12-13 01:31:08 [ℹ]  creating addon: eks-pod-identity-agent
+2026-12-13 01:31:09 [ℹ]  successfully created addon: eks-pod-identity-agent
+2026-12-13 01:31:10 [!]  recommended policies were found for "vpc-cni" addon, but since OIDC is disabled on the cluster, eksctl cannot configure the requested permissions; the recommended way to provide IAM permissions for "vpc-cni" addon is via pod identity associations; after addon creation is completed, add all recommended policies to the config file, under `addon.PodIdentityAssociations`, and run `eksctl update addon`
+2026-12-13 01:31:10 [ℹ]  creating addon: vpc-cni
+2026-12-13 01:31:10 [ℹ]  successfully created addon: vpc-cni
+2026-12-13 01:31:11 [ℹ]  creating addon: coredns
+2026-12-13 01:31:12 [ℹ]  successfully created addon: coredns
+2026-12-13 01:31:12 [ℹ]  creating addon: kube-proxy
+2026-12-13 01:31:13 [ℹ]  successfully created addon: kube-proxy
+2026-12-13 01:33:21 [ℹ]  addon "vpc-cni" active
+2026-12-13 01:33:23 [ℹ]  deploying stack "eksctl-upgws-green-addon-vpc-cni"
+2026-12-13 01:33:23 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-addon-vpc-cni"
+2026-12-13 01:33:54 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-addon-vpc-cni"
+2026-12-13 01:33:55 [ℹ]  updating addon
+2026-12-13 01:34:06 [ℹ]  addon "vpc-cni" active
+2026-12-13 01:34:07 [ℹ]  building managed nodegroup stack "eksctl-upgws-green-nodegroup-mng-1-37"
+2026-12-13 01:34:08 [ℹ]  deploying stack "eksctl-upgws-green-nodegroup-mng-1-37"
+2026-12-13 01:34:08 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-nodegroup-mng-1-37"
+2026-12-13 01:34:39 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-nodegroup-mng-1-37"
+2026-12-13 01:35:35 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-nodegroup-mng-1-37"
+2026-12-13 01:37:30 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-green-nodegroup-mng-1-37"
+2026-12-13 01:37:30 [ℹ]  waiting for the control plane to become ready
+2026-12-13 01:37:30 [✔]  saved kubeconfig as "results/kc-green"
+2026-12-13 01:37:30 [ℹ]  no tasks
+2026-12-13 01:37:30 [✔]  all EKS cluster resources for "upgws-green" have been created
+2026-12-13 01:37:31 [ℹ]  nodegroup "mng-1-37" has 2 node(s)
+2026-12-13 01:37:31 [ℹ]  node "ip-10-30-105-27.ec2.internal" is ready
+2026-12-13 01:37:31 [ℹ]  node "ip-10-30-66-230.ec2.internal" is ready
+2026-12-13 01:37:31 [ℹ]  waiting for at least 2 node(s) to become ready in "mng-1-37"
+2026-12-13 01:37:32 [ℹ]  nodegroup "mng-1-37" has 2 node(s)
+2026-12-13 01:37:32 [ℹ]  node "ip-10-30-105-27.ec2.internal" is ready
+2026-12-13 01:37:32 [ℹ]  node "ip-10-30-66-230.ec2.internal" is ready
+2026-12-13 01:37:32 [✔]  created 1 managed nodegroup(s) in cluster "upgws-green"
+2026-12-13 01:37:34 [ℹ]  creating addon: metrics-server
+2026-12-13 01:37:34 [ℹ]  successfully created addon: metrics-server
+2026-12-13 01:37:35 [ℹ]  kubectl command should work with "results/kc-green", try 'kubectl --kubeconfig=results/kc-green get nodes'
+2026-12-13 01:37:35 [✔]  EKS cluster "upgws-green" in "us-east-1" region is ready
+### [create-green] end 2026-12-12T16:37:35Z duration=00:19:44 rc=0

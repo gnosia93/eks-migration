@@ -36,11 +36,21 @@ aws eks update-cluster-config --name <cluster> --upgrade-policy supportType=STAN
 
 | 구성 요소 | 누가 업그레이드? | 롤백 가능? |
 |---|---|---|
-| 컨트롤 플레인 | 사용자가 실행, AWS가 수행 | **불가 (다운그레이드 없음)** |
+| 컨트롤 플레인 | 사용자가 실행, AWS가 수행 | **업그레이드 후 7일 이내 N-1로 1회 롤백 가능** (처음 만들 때부터 그 버전인 클러스터는 불가) |
 | EKS 관리형 애드온 | 사용자 (Auto Mode는 내장 컴포넌트를 AWS가 관리) | 이전 애드온 버전으로 되돌리기 가능 (해당 K8s 버전과 호환되는 경우) |
-| Managed Node Group | 사용자가 실행, AWS가 롤링 교체 | 이전 버전 AMI로 새 노드 그룹 생성 가능 (컨트롤 플레인보다 낮은 버전은 허용) |
+| Managed Node Group | 사용자가 실행, AWS가 롤링 교체 | `update-nodegroup-version --kubernetes-version <N-1>`로 되돌릴 수 있음 (컨트롤 플레인을 롤백하기 **전에** 먼저) |
 | Karpenter 노드 | NodeClass AMI를 바꾸면 Drift로 자동 교체 | AMI를 이전 값으로 고정하면 다시 Drift 교체 |
-| Auto Mode 노드 | **AWS가 자동 교체** (컨트롤 플레인 업그레이드 후) | 컨트롤 플레인을 되돌릴 수 없으므로 노드 롤백도 불가 |
+| Auto Mode 노드 | **AWS가 자동 교체** (컨트롤 플레인 업그레이드 후) | 컨트롤 플레인을 롤백하면 **노드를 자동으로 먼저 롤백** |
+
+### 컨트롤 플레인 롤백 (N → N-1)
+
+예전에는 컨트롤 플레인을 되돌릴 수 없었지만, 지금 EKS는 **인플레이스 업그레이드 후 7일 이내에 바로 이전 마이너 버전으로 롤백**할 수 있습니다.
+명령은 업그레이드와 같은 `update-cluster-version`이고, 버전만 N-1로 지정합니다. 이때 업데이트 유형은 `VersionRollback`이 됩니다.
+
+- 되돌려지는 것: API 서버와 컨트롤 플레인 구성 요소, 플랫폼 버전, (Auto Mode인 경우) 노드
+- 그대로 남는 것: etcd 데이터, 워크로드, PV, **EKS 애드온, MNG, 자체 관리 노드** (이들은 사용자가 먼저 되돌려야 함)
+- 조건: 7일 이내, 1단계만, 클러스터가 `ACTIVE` 상태. `ROLLBACK_READINESS` 인사이트에 `ERROR`/`UNKNOWN`이 있으면 차단되고, `--force`로 우회할 수 있음
+- 자세한 내용과 실측 결과는 [8. 실패 시 운영 영향과 롤백](08-failure-and-rollback.md)을 참고하세요.
 
 ## 1.3 버전 차이(Version Skew) 정책
 
@@ -53,7 +63,7 @@ aws eks update-cluster-config --name <cluster> --upgrade-policy supportType=STAN
 
 | 단계 | 영향 | 비고 |
 |---|---|---|
-| 컨트롤 플레인 | API 서버가 롤링으로 교체되면서 **짧은 API 요청 실패나 watch 끊김**이 생길 수 있음. 실행 중인 Pod는 **영향 없음** | 컨트롤러·오퍼레이터가 재시도하도록 구성되어 있어야 함 |
+| 컨트롤 플레인 | API 서버가 롤링으로 교체되면서 **watch 연결이 끊겼다가 다시 연결됨** (실측: 업그레이드 완료 직후 컨트롤러들의 watch가 일제히 재연결됨). 실행 중인 Pod는 **영향 없음** | 컨트롤러·오퍼레이터가 재시도하도록 구성되어 있어야 함 |
 | 애드온 (VPC CNI) | aws-node DaemonSet 롤링. 이미 실행 중인 Pod의 네트워크는 유지됨 | 새 Pod의 IP 할당이 잠깐 지연될 수 있음 |
 | 애드온 (CoreDNS) | CoreDNS Pod 롤링 | replicas가 2개 이상이고 PDB가 있으면 영향이 거의 없음 |
 | 애드온 (kube-proxy) | 노드별 iptables 규칙 재동기화 | 영향 미미 |

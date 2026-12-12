@@ -1,0 +1,24 @@
+2026-12-12T16:38:54Z   Drained                          general-purpose-crzq8   Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:39:40Z   Drained                          system-gp499            Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:39:44Z   DisruptionBlocked                system-hgf2g            Pdb prevents pod evictions (PodDisruptionBudget=[kube-system/metrics-server])
+2026-12-12T16:43:28Z   Drained                          app-z75zh               Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:44:13Z   Drained                          system-hgf2g            Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:44:19Z   DisruptionBlocked                general-purpose-tgmqs   Pdb prevents pod evictions (PodDisruptionBudget=[kube-system/metrics-server])
+2026-12-12T16:50:52Z   Drained                          general-purpose-tgmqs   Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:51:29Z   DisruptionLaunching              app-lq84v               Launching NodeClaim: Drifted
+2026-12-12T16:52:59Z   DisruptionLaunching              system-q6rxc            Launching NodeClaim: Drifted
+2026-12-12T16:53:04Z   DisruptionLaunching              app-9jchl               Launching NodeClaim: Drifted
+2026-12-12T16:53:18Z   DisruptionTerminating            system-cxbwr            Disrupting NodeClaim: Drifted
+2026-12-12T16:53:23Z   DisruptionTerminating            app-rtvh5               Disrupting NodeClaim: Drifted
+2026-12-12T16:53:24Z   Drained                          system-cxbwr            Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:53:57Z   Drained                          app-rtvh5               Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:54:00Z   DisruptionBlocked                app-5xdnn               Pdb prevents pod evictions (PodDisruptionBudget=[kube-system/metrics-server])
+2026-12-12T16:54:01Z   DisruptionLaunching              app-hxjcw               Launching NodeClaim: Drifted
+2026-12-12T16:54:19Z   DisruptionTerminating            app-5xdnn               Disrupting NodeClaim: Drifted
+2026-12-12T16:54:53Z   Drained                          app-5xdnn               Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:55:07Z   DisruptionBlocked                system-q6rxc            Pdb prevents pod evictions (PodDisruptionBudget=[kube-system/metrics-server])
+2026-12-12T16:55:18Z   DisruptionLaunching              app-msfb2               Launching NodeClaim: Drifted
+2026-12-12T16:55:18Z   DisruptionLaunching              app-4tjxt               Launching NodeClaim: Drifted
+2026-12-12T16:55:43Z   DisruptionTerminating            app-fppdw               Disrupting NodeClaim: Drifted
+2026-12-12T16:55:45Z   DisruptionBlocked                app-9jchl               Pdb prevents pod evictions (PodDisruptionBudget=[demo/web-pdb])
+2026-12-12T16:56:02Z   Drained                          app-fppdw               Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained

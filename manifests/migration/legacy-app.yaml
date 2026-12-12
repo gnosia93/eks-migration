@@ -1,0 +1,50 @@
+# 마이그레이션 대상 레거시 앱: PVC 에 10초마다 레코드를 기록 (데이터 보존 검증용)
+apiVersion: v1
+kind: Namespace
+metadata: {name: legacy}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data
+  namespace: legacy
+  annotations:
+    # local-path-provisioner 기본값은 hostPath PV → Velero 파일 시스템 백업 미지원(건너뜀)
+    # 'local' 타입 PV 로 만들어야 Velero 가 데이터를 백업함
+    volumeType: local
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: standard        # kind 기본 StorageClass (복원 시 gp3 로 변환)
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: legacy-config, namespace: legacy}
+data:
+  SITE: "on-prem-dc1"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: legacy, namespace: legacy}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: legacy}}
+  template:
+    metadata: {labels: {app: legacy}}
+    spec:
+      containers:
+        - name: writer
+          image: public.ecr.aws/docker/library/busybox:stable
+          envFrom: [{configMapRef: {name: legacy-config}}]
+          command: ["sh", "-c"]
+          args:
+            - |
+              while true; do
+                echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) site=$SITE host=$HOSTNAME" >> /data/records.txt
+                sleep 10
+              done
+          volumeMounts: [{name: data, mountPath: /data}]
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: data}

@@ -1,0 +1,25 @@
+### [cp-rollback-auto-1.35] start 2026-12-12T16:57:39Z : scripts/upgrade-cp.sh upgws-auto 1.35 --rollback-config timeoutMinutes=120
+{
+    "update": {
+        "id": "e80633ae-2b72-30d7-b67d-5d4f9bf006fd",
+        "status": "InProgress",
+        "type": "VersionRollback",
+        "params": [
+            {
+                "type": "Version",
+                "value": "1.35"
+            },
+            {
+                "type": "PlatformVersion",
+                "value": "eks.29"
+            }
+        ],
+        "createdAt": "2026-12-13T01:57:41.416000+09:00",
+        "errors": []
+    }
+}
+update-id=e80633ae-2b72-30d7-b67d-5d4f9bf006fd type=VersionRollback
+16:57:43 update=InProgress cluster=ACTIVE	1.36	eks.19
+17:05:41 update=InProgress cluster=UPDATING	1.36	eks.19
+17:12:13 update=Successful cluster=ACTIVE	1.35	eks.29
+### [cp-rollback-auto-1.35] end 2026-12-12T17:12:13Z duration=00:14:34 rc=0

@@ -1,0 +1,13 @@
+NAME                  STATUS   ROLES    AGE     VERSION               NODEPOOL   INSTANCE-TYPE
+i-064bc3d9f462fb293   Ready    <none>   3m58s   v1.36.5-eks-577a51e   system     c6g.large
+i-069f71c117ed64d5f   Ready    <none>   2m58s   v1.36.5-eks-577a51e   app        c6a.large
+i-0ab808c38fb4016cf   Ready    <none>   3m54s   v1.36.5-eks-577a51e   app        c6a.large
+i-0ef2632129ea5c23b   Ready    <none>   98s     v1.36.5-eks-577a51e   app        c6a.large
+i-0f77516c2ac8a70ef   Ready    <none>   97s     v1.36.5-eks-577a51e   app        c6a.large
+
+NAME           TYPE        CAPACITY    ZONE         NODE                  READY   AGE
+app-4tjxt      c6a.large   on-demand   us-east-1d   i-0f77516c2ac8a70ef   True    117s
+app-9jchl      c6a.large   on-demand   us-east-1a   i-0ab808c38fb4016cf   True    4m11s
+app-hxjcw      c6a.large   on-demand   us-east-1d   i-069f71c117ed64d5f   True    3m14s
+app-msfb2      c6a.large   on-demand   us-east-1d   i-0ef2632129ea5c23b   True    117s
+system-q6rxc   c6g.large   on-demand   us-east-1a   i-064bc3d9f462fb293   True    4m17s

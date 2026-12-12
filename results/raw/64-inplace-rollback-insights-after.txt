@@ -1,0 +1,9 @@
+----------------------------------------------------------
+|                      ListInsights                      |
++---------+----------------------------------------------+
+|  PASSING|  kube-proxy version rollback compatibility   |
+|  PASSING|  Cluster health rollback compatibility       |
+|  PASSING|  API usage rollback compatibility            |
+|  PASSING|  EKS add-on version rollback compatibility   |
+|  PASSING|  Kubelet version rollback compatibility      |
++---------+----------------------------------------------+

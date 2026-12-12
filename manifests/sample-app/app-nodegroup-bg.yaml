@@ -1,0 +1,37 @@
+# 노드 그룹 Blue/Green 실습용 앱: role=bg 노드(ng-blue / ng-green)에 배치
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: web-b, namespace: demo}
+spec:
+  replicas: 4
+  selector: {matchLabels: {app: web-b}}
+  template:
+    metadata: {labels: {app: web-b}}
+    spec:
+      nodeSelector: {role: bg}
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector: {matchLabels: {app: web-b}}
+      containers:
+        - name: nginx
+          image: public.ecr.aws/nginx/nginx:stable
+          ports: [{containerPort: 80}]
+          readinessProbe: {httpGet: {path: /, port: 80}, periodSeconds: 2}
+          lifecycle: {preStop: {exec: {command: ["sh", "-c", "sleep 10"]}}}
+          resources: {requests: {cpu: 100m, memory: 64Mi}}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: {name: web-b-pdb, namespace: demo}
+spec:
+  minAvailable: 3
+  selector: {matchLabels: {app: web-b}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: web-b, namespace: demo}
+spec:
+  selector: {app: web-b}
+  ports: [{port: 80, targetPort: 80}]

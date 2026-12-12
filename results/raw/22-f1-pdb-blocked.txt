@@ -1,0 +1,15 @@
+16:46:30 InProgress |  3 v1.35.11-eks-ea69a9e <none>;
+16:47:15 InProgress |  3 v1.35.11-eks-ea69a9e <none>; 2 v1.36.7-eks-ea69a9e <none>;
+16:48:22 InProgress |  3 v1.35.11-eks-ea69a9e <none>; 3 v1.36.7-eks-ea69a9e <none>;
+16:48:44 InProgress |  3 v1.35.11-eks-ea69a9e true; 3 v1.36.7-eks-ea69a9e <none>;
+17:10:21 InProgress |  3 v1.35.11-eks-ea69a9e <none>; 3 v1.36.7-eks-ea69a9e <none>;
+17:11:28 InProgress |  3 v1.35.11-eks-ea69a9e <none>; 2 v1.36.7-eks-ea69a9e <none>; 1 v1.36.7-eks-ea69a9e true;
+17:12:59 InProgress |  3 v1.35.11-eks-ea69a9e <none>; 2 v1.36.7-eks-ea69a9e <none>;
+17:14:28 InProgress |  3 v1.35.11-eks-ea69a9e <none>; 1 v1.36.7-eks-ea69a9e <none>; 1 v1.36.7-eks-ea69a9e true;
+17:15:58 InProgress |  3 v1.35.11-eks-ea69a9e <none>; 1 v1.36.7-eks-ea69a9e <none>;
+17:17:27 InProgress |  3 v1.35.11-eks-ea69a9e <none>; 1 v1.36.7-eks-ea69a9e true;
+17:18:33 Failed |  3 v1.35.11-eks-ea69a9e <none>; 1 v1.36.7-eks-ea69a9e true;
+"errorCode": "PodEvictionFailure",
+"errorMessage": "Reached max retries while trying to evict pods from nodes in node group mng-1-35",
+"resourceIds": [
+"ip-10-10-103-167.ec2.internal"

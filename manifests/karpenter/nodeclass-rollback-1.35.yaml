@@ -1,0 +1,14 @@
+# 롤백용: Karpenter 노드를 1.35 AMI 로 되돌림 (alias 는 CP 버전으로 해석되므로 AMI ID 로 지정)
+apiVersion: karpenter.k8s.aws/v1
+kind: EC2NodeClass
+metadata:
+  name: default
+spec:
+  amiFamily: AL2023            # id 로 지정할 때는 amiFamily 필수
+  role: KarpenterNodeRole-upgws-inplace
+  amiSelectorTerms:
+    - id: ami-053160a889268ac97   # amazon-eks-node-al2023-x86_64-standard-1.35-v20261210
+  subnetSelectorTerms:
+    - tags: {karpenter.sh/discovery: upgws-inplace}
+  securityGroupSelectorTerms:
+    - tags: {karpenter.sh/discovery: upgws-inplace}

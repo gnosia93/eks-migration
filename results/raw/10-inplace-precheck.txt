@@ -1,0 +1,45 @@
+== 클러스터 정보
+----------------------------------------------------
+|                  DescribeCluster                 |
++----------+---------+-----------------+-----------+
+| platform | status  |  upgradePolicy  |  version  |
++----------+---------+-----------------+-----------+
+|  eks.29  |  ACTIVE |  EXTENDED       |  1.35     |
++----------+---------+-----------------+-----------+
+== [1] Upgrade Insights
+PASSING	UPGRADE_READINESS	Amazon Linux 2 compatibility
+PASSING	UPGRADE_READINESS	Cluster health issues
+PASSING	UPGRADE_READINESS	Deprecated APIs removed in Kubernetes v1.37
+PASSING	UPGRADE_READINESS	Deprecated APIs removed in Kubernetes v1.38
+PASSING	UPGRADE_READINESS	kube-proxy version skew
+PASSING	UPGRADE_READINESS	Kubelet version skew
+UNKNOWN	UPGRADE_READINESS	EKS add-on version compatibility
+== [3] 설치된 애드온 vs 목표 버전(1.36) 기본 버전
+  coredns                      current=v1.14.7-eksbuild.44    target-default=v1.14.7-eksbuild.42
+  eks-pod-identity-agent       current=v1.5.0-eksbuild.3      target-default=v1.4.1-eksbuild.3
+  kube-proxy                   current=v1.35.3-eksbuild.78    target-default=v1.36.0-eksbuild.71
+  metrics-server               current=v0.9.1-eksbuild.2      target-default=v0.9.1-eksbuild.2
+  vpc-cni                      current=v1.23.3-eksbuild.3     target-default=v1.23.3-eksbuild.2
+== [5] 클러스터 서브넷 가용 IP
+subnet-0668297c18cc56e4f	us-east-1f	8126
+subnet-0586a4101c3e2e176	us-east-1b	8187
+subnet-0675aacc9142ef0d6	us-east-1f	8126
+subnet-06a66d8ce26b99340	us-east-1b	8126
+== [6] 노드 kubelet 버전
+ip-10-10-103-167.ec2.internal   v1.35.11-eks-ea69a9e   Amazon Linux 2023.12.20261209
+ip-10-10-109-194.ec2.internal   v1.35.11-eks-ea69a9e   Amazon Linux 2023.12.20261209
+ip-10-10-117-196.ec2.internal   v1.35.11-eks-ea69a9e   Amazon Linux 2023.12.20261209
+ip-10-10-27-107.ec2.internal    v1.35.11-eks-ea69a9e   Amazon Linux 2023.12.20261209
+ip-10-10-5-193.ec2.internal     v1.35.11-eks-ea69a9e   Amazon Linux 2023.12.20261209
+ip-10-10-5-77.ec2.internal      v1.35.11-eks-ea69a9e   Amazon Linux 2023.12.20261209
+ip-10-10-85-31.ec2.internal     v1.35.11-eks-ea69a9e   Amazon Linux 2023.12.20261209
+ip-10-10-86-154.ec2.internal    v1.35.11-eks-ea69a9e   Amazon Linux 2023.12.20261209
+ip-10-10-86-162.ec2.internal    v1.35.11-eks-ea69a9e   Amazon Linux 2023.12.20261209
+== [7] PDB (ALLOWED DISRUPTIONS=0 이면 drain 이 막힘)
+NAMESPACE     NAME             MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+demo          web-b-pdb        3               N/A               1                     102s
+demo          web-kp-pdb       3               N/A               1                     2m1s
+demo          web-pdb          3               N/A               1                     2m3s
+kube-system   coredns          N/A             1                 1                     12m
+kube-system   karpenter        N/A             1                 1                     2m51s
+kube-system   metrics-server   N/A             1                 1                     6m19s

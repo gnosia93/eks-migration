@@ -1,0 +1,25 @@
+### [cp-upgrade-auto-1.36] start 2026-12-12T16:39:15Z : scripts/upgrade-cp.sh upgws-auto 1.36
+{
+    "update": {
+        "id": "6b765496-ac66-3837-a59f-287218948344",
+        "status": "InProgress",
+        "type": "VersionUpdate",
+        "params": [
+            {
+                "type": "Version",
+                "value": "1.36"
+            },
+            {
+                "type": "PlatformVersion",
+                "value": "eks.19"
+            }
+        ],
+        "createdAt": "2026-12-13T01:39:17.674000+09:00",
+        "errors": []
+    }
+}
+update-id=6b765496-ac66-3837-a59f-287218948344 type=VersionUpdate
+16:39:19 update=InProgress cluster=ACTIVE	1.35	eks.29
+16:39:54 update=InProgress cluster=UPDATING	1.35	eks.29
+16:51:01 update=Successful cluster=ACTIVE	1.36	eks.19
+### [cp-upgrade-auto-1.36] end 2026-12-12T16:51:01Z duration=00:11:46 rc=0

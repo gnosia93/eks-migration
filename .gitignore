@@ -8,3 +8,5 @@ __pycache__/
 results/kc-*
 results/.signin-cache.json
 results/.chrome-profile/
+results/probe/*.raw
+results/migration/velero-source-credentials

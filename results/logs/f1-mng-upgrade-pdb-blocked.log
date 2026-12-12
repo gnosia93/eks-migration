@@ -1,0 +1,28 @@
+### [f1-mng-upgrade-pdb-blocked] start 2026-12-12T16:46:27Z : bash -c 
+ID=$(aws eks update-nodegroup-version --cluster-name upgws-inplace --nodegroup-name mng-1-35 --query update.id --output text); echo "update-id=$ID"
+P=""; while true; do S=$(aws eks describe-update --name upgws-inplace --nodegroup-name mng-1-35 --update-id $ID --query update.status --output text)
+N=$(kubectl get nodes -l eks.amazonaws.com/nodegroup=mng-1-35 --no-headers -o custom-columns=V:.status.nodeInfo.kubeletVersion,S:.spec.unschedulable | sort | uniq -c | tr -s " " | tr "\n" ";")
+[ "$S $N" != "$P" ] && echo "$(date -u +%H:%M:%S) $S | $N"; P="$S $N"
+case $S in Successful|Failed|Cancelled) aws eks describe-update --name upgws-inplace --nodegroup-name mng-1-35 --update-id $ID --query update.errors; break;; esac; sleep 20; done
+update-id=f8214d1a-4b63-3e32-84fd-cd437bdae338
+16:46:30 InProgress |  3 v1.35.11-eks-ea69a9e <none>;
+16:47:15 InProgress |  3 v1.35.11-eks-ea69a9e <none>; 2 v1.36.7-eks-ea69a9e <none>;
+16:48:22 InProgress |  3 v1.35.11-eks-ea69a9e <none>; 3 v1.36.7-eks-ea69a9e <none>;
+16:48:44 InProgress |  3 v1.35.11-eks-ea69a9e true; 3 v1.36.7-eks-ea69a9e <none>;
+17:10:21 InProgress |  3 v1.35.11-eks-ea69a9e <none>; 3 v1.36.7-eks-ea69a9e <none>;
+17:11:28 InProgress |  3 v1.35.11-eks-ea69a9e <none>; 2 v1.36.7-eks-ea69a9e <none>; 1 v1.36.7-eks-ea69a9e true;
+17:12:59 InProgress |  3 v1.35.11-eks-ea69a9e <none>; 2 v1.36.7-eks-ea69a9e <none>;
+17:14:28 InProgress |  3 v1.35.11-eks-ea69a9e <none>; 1 v1.36.7-eks-ea69a9e <none>; 1 v1.36.7-eks-ea69a9e true;
+17:15:58 InProgress |  3 v1.35.11-eks-ea69a9e <none>; 1 v1.36.7-eks-ea69a9e <none>;
+17:17:27 InProgress |  3 v1.35.11-eks-ea69a9e <none>; 1 v1.36.7-eks-ea69a9e true;
+17:18:33 Failed |  3 v1.35.11-eks-ea69a9e <none>; 1 v1.36.7-eks-ea69a9e true;
+[
+    {
+        "errorCode": "PodEvictionFailure",
+        "errorMessage": "Reached max retries while trying to evict pods from nodes in node group mng-1-35",
+        "resourceIds": [
+            "ip-10-10-103-167.ec2.internal"
+        ]
+    }
+]
+### [f1-mng-upgrade-pdb-blocked] end 2026-12-12T17:18:34Z duration=00:32:07 rc=0

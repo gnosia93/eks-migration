@@ -1,0 +1,138 @@
+F                      R                                O                       M
+2026-12-12T16:26:19Z   Launched                         system-hgf2g            Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:26:19Z   Launched                         system-gp499            Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:26:20Z   DisruptionBlocked                system-hgf2g            Nodeclaim does not have an associated node
+2026-12-12T16:26:20Z   DisruptionBlocked                system-gp499            Nodeclaim does not have an associated node
+2026-12-12T16:26:32Z   Registered                       system-gp499            Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:26:33Z   Registered                       system-hgf2g            Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:26:35Z   Initialized                      system-hgf2g            Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:26:35Z   Ready                            system-hgf2g            Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:26:35Z   Initialized                      system-gp499            Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:26:35Z   Ready                            system-gp499            Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:27:20Z   Unconsolidatable                 system-gp499            Can't replace with a cheaper node
+2026-12-12T16:27:21Z   Unconsolidatable                 system-hgf2g            Can't replace with a cheaper node
+2026-12-12T16:37:40Z   Launched                         general-purpose-tgmqs   Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:37:40Z   Launched                         general-purpose-crzq8   Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:37:41Z   DisruptionBlocked                general-purpose-crzq8   Nodeclaim does not have an associated node
+2026-12-12T16:37:41Z   DisruptionBlocked                general-purpose-tgmqs   Nodeclaim does not have an associated node
+2026-12-12T16:37:47Z   Launched                         app-rtvh5               Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:37:47Z   Launched                         app-fppdw               Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:37:47Z   Launched                         app-5xdnn               Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:37:49Z   Launched                         app-z75zh               Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:37:51Z   DisruptionBlocked                app-z75zh               Nodeclaim does not have an associated node
+2026-12-12T16:37:51Z   DisruptionBlocked                app-rtvh5               Nodeclaim does not have an associated node
+2026-12-12T16:37:51Z   DisruptionBlocked                app-fppdw               Nodeclaim does not have an associated node
+2026-12-12T16:37:51Z   DisruptionBlocked                app-5xdnn               Nodeclaim does not have an associated node
+2026-12-12T16:37:53Z   Registered                       general-purpose-crzq8   Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:37:53Z   Registered                       general-purpose-tgmqs   Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:37:55Z   Ready                            general-purpose-crzq8   Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:37:55Z   Initialized                      general-purpose-crzq8   Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:37:55Z   Initialized                      general-purpose-tgmqs   Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:37:55Z   Ready                            general-purpose-tgmqs   Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:37:59Z   Registered                       app-rtvh5               Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:37:59Z   Registered                       app-5xdnn               Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:38:00Z   Registered                       app-fppdw               Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:38:01Z   Initialized                      app-rtvh5               Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:38:01Z   Ready                            app-rtvh5               Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:38:02Z   Initialized                      app-fppdw               Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:38:02Z   Initialized                      app-5xdnn               Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:38:02Z   Ready                            app-5xdnn               Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:38:02Z   Ready                            app-fppdw               Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:38:03Z   Registered                       app-z75zh               Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:38:04Z   Ready                            app-z75zh               Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:38:04Z   Initialized                      app-z75zh               Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:38:48Z   TerminationGracePeriodExpiring   general-purpose-crzq8   All pods will be deleted by 2026-12-13T16:38:48Z
+2026-12-12T16:38:48Z   DisruptionTerminating            general-purpose-crzq8   Disrupting NodeClaim: Empty
+2026-12-12T16:38:54Z   Drained                          general-purpose-crzq8   Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:39:15Z   Finalized                        <none>                  Finalized karpenter.sh/termination
+2026-12-12T16:39:19Z   Unconsolidatable                 general-purpose-tgmqs   Can't remove without creating 2 candidates
+2026-12-12T16:39:34Z   TerminationGracePeriodExpiring   system-gp499            All pods will be deleted by 2026-12-13T16:39:34Z
+2026-12-12T16:39:34Z   DisruptionTerminating            system-gp499            Disrupting NodeClaim: Underutilized
+2026-12-12T16:39:34Z   DisruptionBlocked                system-gp499            Node is deleting or marked for deletion
+2026-12-12T16:39:40Z   Drained                          system-gp499            Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:39:44Z   DisruptionBlocked                system-hgf2g            Pdb prevents pod evictions (PodDisruptionBudget=[kube-system/metrics-server])
+2026-12-12T16:39:44Z   DisruptionBlocked                general-purpose-tgmqs   Node is nominated for a pending pod
+2026-12-12T16:43:22Z   DisruptionBlocked                app-z75zh               Node is deleting or marked for deletion
+2026-12-12T16:43:22Z   TerminationGracePeriodExpiring   app-z75zh               All pods will be deleted by 2026-12-12T17:43:22Z
+2026-12-12T16:43:22Z   DisruptionTerminating            app-z75zh               Disrupting NodeClaim: Empty
+2026-12-12T16:43:28Z   Drained                          app-z75zh               Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:43:53Z   Unconsolidatable                 app-5xdnn               Can't replace with a cheaper node
+2026-12-12T16:44:08Z   TerminationGracePeriodExpiring   system-hgf2g            All pods will be deleted by 2026-12-13T16:44:08Z
+2026-12-12T16:44:08Z   DisruptionBlocked                system-hgf2g            Node is deleting or marked for deletion
+2026-12-12T16:44:08Z   DisruptionTerminating            system-hgf2g            Disrupting NodeClaim: Underutilized
+2026-12-12T16:44:08Z   DisruptionBlocked                app-rtvh5               Node is nominated for a pending pod
+2026-12-12T16:44:09Z   Unconsolidatable                 app-fppdw               Can't remove without creating 2 candidates
+2026-12-12T16:44:13Z   Drained                          system-hgf2g            Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:44:19Z   DisruptionBlocked                general-purpose-tgmqs   Pdb prevents pod evictions (PodDisruptionBudget=[kube-system/metrics-server])
+2026-12-12T16:49:43Z   ConsolidationCandidate           general-purpose-tgmqs   Consolidation candidate: replace: [i-0183c3f04511c5579] -> [1 replacement] (savings: $0.01)
+2026-12-12T16:49:59Z   DisruptionLaunching              system-cxbwr            Launching NodeClaim: Underutilized
+2026-12-12T16:49:59Z   DisruptionWaitingReadiness       system-cxbwr            Waiting on readiness to continue disruption
+2026-12-12T16:50:02Z   DisruptionBlocked                system-cxbwr            Nodeclaim does not have an associated node
+2026-12-12T16:50:02Z   Launched                         system-cxbwr            Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:50:02Z   DisruptionBlocked                app-fppdw               Node is nominated for a pending pod
+2026-12-12T16:50:15Z   Registered                       system-cxbwr            Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:50:17Z   Ready                            system-cxbwr            Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:50:17Z   Initialized                      system-cxbwr            Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:50:18Z   DisruptionTerminating            general-purpose-tgmqs   Disrupting NodeClaim: Underutilized
+2026-12-12T16:50:18Z   TerminationGracePeriodExpiring   general-purpose-tgmqs   All pods will be deleted by 2026-12-13T16:50:18Z
+2026-12-12T16:50:22Z   DisruptionBlocked                general-purpose-tgmqs   Node is deleting or marked for deletion
+2026-12-12T16:50:52Z   Drained                          general-purpose-tgmqs   Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:51:29Z   DisruptionLaunching              app-lq84v               Launching NodeClaim: Drifted
+2026-12-12T16:51:29Z   DisruptionWaitingReadiness       app-lq84v               Waiting on readiness to continue disruption
+2026-12-12T16:52:56Z   Finalized                        <none>                  Finalized karpenter.sh/termination
+2026-12-12T16:52:56Z   TerminationGracePeriodExpiring   app-lq84v               All pods will be deleted by 2026-12-12T17:52:56Z
+2026-12-12T16:52:59Z   DisruptionWaitingReadiness       system-q6rxc            Waiting on readiness to continue disruption
+2026-12-12T16:52:59Z   DisruptionLaunching              system-q6rxc            Launching NodeClaim: Drifted
+2026-12-12T16:53:03Z   Launched                         system-q6rxc            Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:53:03Z   DisruptionBlocked                system-q6rxc            Nodeclaim does not have an associated node
+2026-12-12T16:53:04Z   DisruptionLaunching              app-9jchl               Launching NodeClaim: Drifted
+2026-12-12T16:53:04Z   DisruptionWaitingReadiness       app-9jchl               Waiting on readiness to continue disruption
+2026-12-12T16:53:07Z   Launched                         app-9jchl               Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:53:08Z   DisruptionBlocked                app-fppdw               Node is nominated for a pending pod
+2026-12-12T16:53:08Z   DisruptionBlocked                app-9jchl               Nodeclaim does not have an associated node
+2026-12-12T16:53:15Z   Registered                       system-q6rxc            Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:53:18Z   TerminationGracePeriodExpiring   system-cxbwr            All pods will be deleted by 2026-12-13T16:53:18Z
+2026-12-12T16:53:18Z   DisruptionTerminating            system-cxbwr            Disrupting NodeClaim: Drifted
+2026-12-12T16:53:18Z   Initialized                      system-q6rxc            Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:53:18Z   Ready                            system-q6rxc            Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:53:18Z   DisruptionBlocked                system-cxbwr            Node is deleting or marked for deletion
+2026-12-12T16:53:20Z   Registered                       app-9jchl               Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:53:22Z   Ready                            app-9jchl               Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:53:22Z   Initialized                      app-9jchl               Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:53:23Z   DisruptionTerminating            app-rtvh5               Disrupting NodeClaim: Drifted
+2026-12-12T16:53:23Z   TerminationGracePeriodExpiring   app-rtvh5               All pods will be deleted by 2026-12-12T17:53:23Z
+2026-12-12T16:53:24Z   Drained                          system-cxbwr            Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:53:29Z   DisruptionBlocked                app-rtvh5               Node is deleting or marked for deletion
+2026-12-12T16:53:57Z   Drained                          app-rtvh5               Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:54:00Z   DisruptionBlocked                app-5xdnn               Pdb prevents pod evictions (PodDisruptionBudget=[kube-system/metrics-server])
+2026-12-12T16:54:01Z   DisruptionLaunching              app-hxjcw               Launching NodeClaim: Drifted
+2026-12-12T16:54:01Z   DisruptionWaitingReadiness       app-hxjcw               Waiting on readiness to continue disruption
+2026-12-12T16:54:03Z   Launched                         app-hxjcw               Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:54:04Z   DisruptionBlocked                app-hxjcw               Nodeclaim does not have an associated node
+2026-12-12T16:54:15Z   Registered                       app-hxjcw               Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:54:18Z   Ready                            app-hxjcw               Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:54:18Z   Initialized                      app-hxjcw               Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:54:19Z   DisruptionTerminating            app-5xdnn               Disrupting NodeClaim: Drifted
+2026-12-12T16:54:19Z   TerminationGracePeriodExpiring   app-5xdnn               All pods will be deleted by 2026-12-12T17:54:19Z
+2026-12-12T16:54:36Z   Unconsolidatable                 system-q6rxc            Can't replace with a cheaper node
+2026-12-12T16:54:53Z   Drained                          app-5xdnn               Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained
+2026-12-12T16:55:07Z   DisruptionBlocked                system-q6rxc            Pdb prevents pod evictions (PodDisruptionBudget=[kube-system/metrics-server])
+2026-12-12T16:55:18Z   DisruptionWaitingReadiness       app-msfb2               Waiting on readiness to continue disruption
+2026-12-12T16:55:18Z   DisruptionWaitingReadiness       app-4tjxt               Waiting on readiness to continue disruption
+2026-12-12T16:55:18Z   DisruptionLaunching              app-msfb2               Launching NodeClaim: Drifted
+2026-12-12T16:55:18Z   DisruptionLaunching              app-4tjxt               Launching NodeClaim: Drifted
+2026-12-12T16:55:24Z   DisruptionBlocked                app-msfb2               Nodeclaim does not have an associated node
+2026-12-12T16:55:24Z   Launched                         app-msfb2               Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:55:24Z   Launched                         app-4tjxt               Status condition transitioned, Type: Launched, Status: Unknown -> True, Reason: Launched
+2026-12-12T16:55:24Z   DisruptionBlocked                app-4tjxt               Nodeclaim does not have an associated node
+2026-12-12T16:55:36Z   Registered                       app-msfb2               Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:55:37Z   Registered                       app-4tjxt               Status condition transitioned, Type: Registered, Status: Unknown -> True, Reason: Registered
+2026-12-12T16:55:38Z   Ready                            app-msfb2               Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:55:38Z   Initialized                      app-msfb2               Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:55:42Z   Initialized                      app-4tjxt               Status condition transitioned, Type: Initialized, Status: Unknown -> True, Reason: Initialized
+2026-12-12T16:55:42Z   Ready                            app-4tjxt               Status condition transitioned, Type: Ready, Status: Unknown -> True, Reason: Ready
+2026-12-12T16:55:43Z   TerminationGracePeriodExpiring   app-fppdw               All pods will be deleted by 2026-12-12T17:55:43Z
+2026-12-12T16:55:43Z   DisruptionTerminating            app-fppdw               Disrupting NodeClaim: Drifted
+2026-12-12T16:55:45Z   DisruptionBlocked                app-9jchl               Pdb prevents pod evictions (PodDisruptionBudget=[demo/web-pdb])
+2026-12-12T16:55:45Z   DisruptionBlocked                app-fppdw               Node is deleting or marked for deletion
+2026-12-12T16:56:02Z   Drained                          app-fppdw               Status condition transitioned, Type: Drained, Status: Unknown -> True, Reason: Drained

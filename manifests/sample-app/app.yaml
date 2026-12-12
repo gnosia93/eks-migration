@@ -17,6 +17,7 @@ spec:
     metadata:
       labels: {app: web}
     spec:
+      nodeSelector: {role: app}   # 기본 MNG(mng-1-35)에 배치
       topologySpreadConstraints:
         - maxSkew: 1
           topologyKey: kubernetes.io/hostname

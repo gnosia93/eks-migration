@@ -1,0 +1,60 @@
+Name:         [1mlegacy-20261213021712[22m
+Namespace:    velero
+Labels:       velero.io/storage-location=default
+Annotations:  velero.io/resource-timeout=10m0s
+              velero.io/source-cluster-k8s-gitversion=v1.37.0
+              velero.io/source-cluster-k8s-major-version=1
+              velero.io/source-cluster-k8s-minor-version=37
+
+Phase:  [32mCompleted[0m
+
+
+Warnings:
+  Velero:     <none>
+  Cluster:    <none>
+  Namespaces:
+    legacy:   resource: /pods name: /legacy-7cf78d6cf5-rkxv2 message: /Volume data in pod legacy/legacy-7cf78d6cf5-rkxv2 is a hostPath volume which is not supported for pod volume backup, skipping
+
+Namespaces:
+  Included:  legacy
+  Excluded:  <none>
+
+Resources:
+  Included cluster-scoped:    <none>
+  Excluded cluster-scoped:    volumesnapshotcontents.snapshot.storage.k8s.io
+  Included namespace-scoped:  *
+  Excluded namespace-scoped:  volumesnapshots.snapshot.storage.k8s.io
+
+Label selector:  <none>
+
+Or label selector:  <none>
+
+Storage Location:  default
+
+Velero-Native Snapshot PVs:    auto
+File System Backup (Default):  true
+Snapshot Move Data:            false
+Data Mover:                    velero-fs
+Backup Type:                   Incremental
+
+TTL:  720h0m0s
+
+CSISnapshotTimeout:    10m0s
+ItemOperationTimeout:  4h0m0s
+
+Hooks:  <none>
+
+Backup Format Version:  1.1.0
+
+Started:    2026-12-13 02:17:12 +0900 KST
+Completed:  2026-12-13 02:17:29 +0900 KST
+
+Expiration:  2027-01-12 02:17:12 +0900 KST
+
+Total items to be backed up:  20
+Items backed up:              20
+
+Resource List:
+  apps/v1/Deployment:
+    - legacy/legacy
+  apps/v1/ReplicaSet:

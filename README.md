@@ -5,6 +5,7 @@
 
 Amazon EKS 클러스터를 업그레이드하는 **5가지 방식**을 실제 AWS 계정에서 실행하고,
 **소요 시간, 서비스 영향(가용성), 실패 시 동작, 롤백 방법**을 측정·정리한 워크샵입니다.
+또한 **다른 클라우드·온프레미스에서 EKS로 마이그레이션**하는 절차를 정리하고, kind → EKS 이전을 Velero로 실습합니다.
 
 | 방식 | 요약 | 문서 |
 |---|---|---|
@@ -27,6 +28,7 @@ Amazon EKS 클러스터를 업그레이드하는 **5가지 방식**을 실제 AW
 8. [실패 시 운영 영향과 롤백](docs/08-failure-and-rollback.md)
 9. [방식별 비교와 선택 가이드](docs/09-comparison.md)
 10. [리소스 정리](docs/10-cleanup.md)
+11. [다른 클라우드·온프레미스 → EKS 마이그레이션 (아키텍처, kind 실습)](docs/11-migration-to-eks.md)
 
 **실측 결과**: [results/RESULTS.md](results/RESULTS.md) · **화면 캡처**: [results/screenshots/](results/screenshots/) · **발표 자료**: [presentation/eks-upgrade-workshop.pptx](presentation/eks-upgrade-workshop.pptx)
 
@@ -45,4 +47,16 @@ presentation/   발표 자료(PPTX)
 
 - 리전: `us-east-1`
 - 버전: 1.35 → 1.36 (인플레이스, Auto Mode), 1.35 → 1.37 (클러스터 Blue/Green, 버전 건너뛰기)
-- 도구: AWS CLI v2, eksctl, kubectl, helm, Karpenter 1.15.4
+- 도구: AWS CLI v2 (2.43 이상: 롤백 옵션 `--force`, `--rollback-config` 지원), eksctl, kubectl, helm, Karpenter 1.15.4, Velero 1.19, kind
+
+## 주요 실측 결과 요약
+
+| 항목 | 결과 |
+|---|---|
+| 컨트롤 플레인 1.35→1.36 | 일반 5분 46초 / Auto Mode 11분 46초, API·앱 가용성 100% (Auto Mode API 1초 실패 1건) |
+| 노드 교체 | MNG 롤링 3대 15분 42초 · Karpenter Drift 4대 3분 40초 · Auto Mode 5대 5분 12초 · 노드 그룹 B/G drain 43초 |
+| 클러스터 B/G | 가중치 전환 중 실패 0건, 롤백(가중치 되돌림) 수십 초 |
+| 롤백 (N→N-1) | Auto Mode 14분 34초 (명령 1개, 노드 자동 롤백) · 일반 클러스터는 노드·애드온을 먼저 되돌린 뒤 CP 롤백 |
+| 실패 재현 | PDB로 drain 차단 시 MNG는 22분 재시도 후 **자동 원복** → Failed (서비스 영향 없음) |
+| 발견 | Karpenter alias 버전 고정도 CP 업그레이드 시 Drift 발생 · Velero는 hostPath PV를 경고만 남기고 건너뜀 |
+| 마이그레이션 | kind → EKS: 백업 20초, 복원+기동 14초, PV 데이터 보존 확인 |

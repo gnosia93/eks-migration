@@ -1,0 +1,10 @@
+# 소스(kind-onprem) 데이터
+7 /data/records.txt
+2026-12-12T17:21:28Z site=on-prem-dc1 host=legacy-7cf78d6cf5-d4fl9
+
+Phase:  Completed
+Completed:  2026-12-13 02:21:49 +0900 KST
+Items backed up:              19
+  Pod Volume Backups - kopia:
+    Completed:
+      legacy/legacy-7cf78d6cf5-d4fl9: data (size: 469, incremental size: 469)

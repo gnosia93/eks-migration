@@ -1,0 +1,7 @@
+### [m-velero-restore] start 2026-12-12T17:22:47Z : bash -c velero --kubecontext hopigaga@upgws-green.us-east-1.eksctl.io restore create legacy-20261213022129-restore --from-backup legacy-20261213022129 --wait && kubectl --context hopigaga@upgws-green.us-east-1.eksctl.io -n legacy rollout status deploy/legacy --timeout=300s
+Restore request "legacy-20261213022129-restore" submitted successfully.
+Waiting for restore to complete. You may safely press ctrl-c to stop waiting - your restore will continue in the background.
+...........
+Restore completed with status: Completed. You may check for more information using the commands `velero restore describe legacy-20261213022129-restore` and `velero restore logs legacy-20261213022129-restore`.
+deployment "legacy" successfully rolled out
+### [m-velero-restore] end 2026-12-12T17:23:01Z duration=00:00:14 rc=0

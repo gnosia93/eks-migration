@@ -1,0 +1,7 @@
+### [addon-inplace-kube-proxy] start 2026-12-12T16:45:28Z : scripts/upgrade-addon.sh upgws-inplace kube-proxy 1.36
+kube-proxy: v1.35.3-eksbuild.78 -> v1.36.0-eksbuild.74
+aa2ec60f-2695-3d3f-a6cd-836da9853be3	InProgress
+16:45:38 UPDATING
+16:45:49 UPDATING
+16:46:00 ACTIVE
+### [addon-inplace-kube-proxy] end 2026-12-12T16:46:00Z duration=00:00:32 rc=0

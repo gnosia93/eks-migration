@@ -9,6 +9,10 @@ from playwright.sync_api import sync_playwright
 
 out, title, cmd, src = sys.argv[1:5]
 text = sys.stdin.read() if src == "-" else open(src, encoding="utf-8", errors="replace").read()
+import subprocess
+acct = subprocess.check_output(["aws", "sts", "get-caller-identity", "--query", "Account", "--output", "text"]).decode().strip()
+text = text.replace(acct, "111122223333")
+cmd = cmd.replace(acct, "111122223333")
 lines = text.rstrip("\n").splitlines()
 if len(lines) > 60:
     lines = lines[:28] + ["   ... (생략) ..."] + lines[-28:]
