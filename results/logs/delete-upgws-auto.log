@@ -1,0 +1,13 @@
+2026-12-13 03:34:33 [ℹ]  deleting EKS cluster "upgws-auto"
+2026-12-13 03:34:34 [ℹ]  deleted 0 Fargate profile(s)
+2026-12-13 03:34:36 [✔]  kubeconfig has been updated
+2026-12-13 03:34:37 [ℹ]  cleaning up AWS load balancers created by Kubernetes objects of Kind Service, Ingress, or Gateway
+2026-12-13 03:34:41 [ℹ]  1 task: { delete cluster control plane "upgws-auto" }
+2026-12-13 03:34:42 [ℹ]  will delete stack "eksctl-upgws-auto-cluster"
+2026-12-13 03:34:42 [ℹ]  waiting for stack "eksctl-upgws-auto-cluster" to get deleted
+2026-12-13 03:34:42 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-auto-cluster"
+2026-12-13 03:35:13 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-auto-cluster"
+2026-12-13 03:36:14 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-auto-cluster"
+2026-12-13 03:37:24 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-auto-cluster"
+2026-12-13 03:38:19 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-auto-cluster"
+2026-12-13 03:38:20 [✔]  all cluster resources were deleted

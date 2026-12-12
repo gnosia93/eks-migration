@@ -1,0 +1,62 @@
+2026-12-13 03:34:33 [ℹ]  deleting EKS cluster "upgws-inplace"
+2026-12-13 03:34:35 [ℹ]  will drain 0 unmanaged nodegroup(s) in cluster "upgws-inplace"
+2026-12-13 03:34:37 [ℹ]  deleted 0 Fargate profile(s)
+2026-12-13 03:34:39 [✔]  kubeconfig has been updated
+2026-12-13 03:34:40 [ℹ]  cleaning up AWS load balancers created by Kubernetes objects of Kind Service, Ingress, or Gateway
+2026-12-13 03:34:49 [ℹ]  
+5 sequential tasks: { 
+    2 parallel sub-tasks: { 
+        delete nodegroup "ng-green-1-36",
+        delete nodegroup "mng-1-35",
+    }, delete IAM OIDC provider, delete addon IAM "eksctl-upgws-inplace-addon-vpc-cni", deleting IAM resources stack "eksctl-upgws-inplace-podidentityrole-kube-system-karpenter", delete cluster control plane "upgws-inplace" 
+}
+2026-12-13 03:34:49 [ℹ]  will delete stack "eksctl-upgws-inplace-nodegroup-mng-1-35"
+2026-12-13 03:34:49 [ℹ]  waiting for stack "eksctl-upgws-inplace-nodegroup-mng-1-35" to get deleted
+2026-12-13 03:34:49 [ℹ]  will delete stack "eksctl-upgws-inplace-nodegroup-ng-green-1-36"
+2026-12-13 03:34:49 [ℹ]  waiting for stack "eksctl-upgws-inplace-nodegroup-ng-green-1-36" to get deleted
+2026-12-13 03:34:50 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-mng-1-35"
+2026-12-13 03:34:50 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-green-1-36"
+2026-12-13 03:35:20 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-mng-1-35"
+2026-12-13 03:35:20 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-green-1-36"
+2026-12-13 03:35:57 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-mng-1-35"
+2026-12-13 03:36:02 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-green-1-36"
+2026-12-13 03:36:57 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-green-1-36"
+2026-12-13 03:37:42 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-mng-1-35"
+2026-12-13 03:38:25 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-green-1-36"
+2026-12-13 03:39:09 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-green-1-36"
+2026-12-13 03:39:37 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-mng-1-35"
+2026-12-13 03:40:02 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-green-1-36"
+2026-12-13 03:40:53 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-green-1-36"
+2026-12-13 03:41:05 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-mng-1-35"
+2026-12-13 03:42:37 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-green-1-36"
+2026-12-13 03:42:58 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-mng-1-35"
+2026-12-13 03:44:11 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-ng-green-1-36"
+2026-12-13 03:44:20 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-nodegroup-mng-1-35"
+2026-12-13 03:44:21 [ℹ]  will delete stack "eksctl-upgws-inplace-addon-vpc-cni"
+2026-12-13 03:44:21 [ℹ]  waiting for stack "eksctl-upgws-inplace-addon-vpc-cni" to get deleted
+2026-12-13 03:44:21 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-addon-vpc-cni"
+2026-12-13 03:44:52 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-addon-vpc-cni"
+2026-12-13 03:44:53 [ℹ]  will delete stack "eksctl-upgws-inplace-podidentityrole-kube-system-karpenter"
+2026-12-13 03:44:53 [ℹ]  waiting for stack "eksctl-upgws-inplace-podidentityrole-kube-system-karpenter" to get deleted
+2026-12-13 03:44:53 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-podidentityrole-kube-system-karpenter"
+2026-12-13 03:45:24 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-podidentityrole-kube-system-karpenter"
+2026-12-13 03:45:24 [ℹ]  will delete stack "eksctl-upgws-inplace-cluster"
+2026-12-13 03:45:24 [ℹ]  waiting for stack "eksctl-upgws-inplace-cluster" to get deleted
+2026-12-13 03:45:25 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-cluster"
+2026-12-13 03:45:55 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-cluster"
+2026-12-13 03:46:51 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-cluster"
+2026-12-13 03:47:25 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-cluster"
+2026-12-13 03:49:21 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-cluster"
+2026-12-13 03:50:00 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-cluster"
+2026-12-13 03:51:31 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-cluster"
+2026-12-13 03:53:24 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-cluster"
+2026-12-13 03:55:09 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-cluster"
+2026-12-13 03:55:47 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-cluster"
+2026-12-13 03:56:51 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-cluster"
+2026-12-13 03:58:13 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-cluster"
+2026-12-13 03:59:49 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-cluster"
+2026-12-13 04:01:33 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-cluster"
+2026-12-13 04:02:37 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-cluster"
+2026-12-13 04:03:38 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-cluster"
+2026-12-13 04:05:22 [ℹ]  waiting for CloudFormation stack "eksctl-upgws-inplace-cluster"
+2026-12-13 04:05:22 [✔]  all cluster resources were deleted
