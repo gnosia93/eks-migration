@@ -1,4 +1,4 @@
-# Amazon EKS 버전 업그레이드 워크샵
+# Amazon EKS 버전 업그레이드
 
 ![](https://github.com/gnosia93/eks-migration/blob/main/images/eks-std-auto-capability.jpg)
 
